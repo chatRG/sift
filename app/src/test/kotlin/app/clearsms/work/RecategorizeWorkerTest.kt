@@ -236,7 +236,15 @@ class RecategorizeWorkerTest {
                             appContext: Context,
                             workerClassName: String,
                             workerParameters: WorkerParameters,
-                        ): ListenableWorker = RecategorizeWorker(appContext, workerParameters, fakeRepository, fakeSettings, checkpoints, reminderAlarmScheduler)
+                        ): ListenableWorker =
+                            RecategorizeWorker(
+                                appContext,
+                                workerParameters,
+                                fakeRepository,
+                                fakeSettings,
+                                checkpoints,
+                                reminderAlarmScheduler,
+                            )
                     },
                 ).build()
         WorkManagerTestInitHelper.initializeTestWorkManager(context, config)
@@ -325,7 +333,15 @@ class RecategorizeWorkerTest {
                             appContext: Context,
                             workerClassName: String,
                             workerParameters: WorkerParameters,
-                        ): ListenableWorker = RecategorizeWorker(appContext, workerParameters, fakeRepository, fakeSettings, checkpoints, reminderAlarmScheduler)
+                        ): ListenableWorker =
+                            RecategorizeWorker(
+                                appContext,
+                                workerParameters,
+                                fakeRepository,
+                                fakeSettings,
+                                checkpoints,
+                                reminderAlarmScheduler,
+                            )
                     },
                 ).build()
         return runBlocking { worker.doWork() }

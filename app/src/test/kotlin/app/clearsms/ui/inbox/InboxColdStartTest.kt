@@ -234,7 +234,9 @@ class InboxColdStartTest {
                 expectNoEvents()
                 settingsArrive(defaultFilter = Category.PERSONAL)
                 advanceUntilIdle()
-                assertThat(awaitItem()).isEqualTo(InboxPagerKey(Category.PERSONAL, false, MessageSortOrder.RECEIVED, excludeSpam = true))
+                // The Spam pill is hidden in this configuration, so plain spam is
+                // not quarantined away from the unfiltered view.
+                assertThat(awaitItem()).isEqualTo(InboxPagerKey(Category.PERSONAL, false, MessageSortOrder.RECEIVED, excludeSpam = false))
                 expectNoEvents()
             }
         }
@@ -257,6 +259,8 @@ class InboxColdStartTest {
                 val loaded = awaitItem()
                 assertThat(loaded).isEqualTo(
                     InboxUiState(
+                        // Every pill is visible, so the unfiltered view excludes plain spam.
+                        filter = InboxFilterState(excludeSpam = true),
                         unreadCounts = mapOf(Category.PERSONAL to 2, Category.OTP to 1),
                         pills = InboxPillConfig(order = InboxPill.entries.toList(), hidden = emptySet()),
                         totalUnread = 3,
