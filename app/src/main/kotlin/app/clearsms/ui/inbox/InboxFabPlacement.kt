@@ -104,21 +104,22 @@ object InboxFabPlacement {
      */
     val ShortWindowLimit: Dp = RestChrome + TallestBannerAtRest + FabFootprint
 
-    /**
-     * Bottom contentPadding of the list while the FAB floats: the footprint
-     * plus one 16dp gutter (Material's customary 88dp), so a row that ends
-     * under the FAB can always be scrolled above it.
-     */
-    val ListClearance: Dp = 88.dp
-
     /** The compose action's home for a window of [windowHeight]. */
     fun placement(windowHeight: Dp): FabPlacement = if (windowHeight < ShortWindowLimit) FabPlacement.APP_BAR else FabPlacement.FLOATING
 
-    /** The list's bottom clearance: [ListClearance] under a floating FAB, nothing when nothing floats. */
-    fun listBottomPadding(placement: FabPlacement): Dp =
+    /**
+     * Bottom contentPadding of the list while the FAB floats: the floating
+     * dock's clearance plus the FAB's own footprint, so a row that ends under
+     * either can always be scrolled above it. With no dock ([dockClearance]
+     * zero) this is just the footprint.
+     */
+    fun listBottomPadding(
+        placement: FabPlacement,
+        dockClearance: Dp = 0.dp,
+    ): Dp =
         when (placement) {
-            FabPlacement.FLOATING -> ListClearance
-            FabPlacement.APP_BAR -> 0.dp
+            FabPlacement.FLOATING -> dockClearance + FabFootprint
+            FabPlacement.APP_BAR -> dockClearance
         }
 
     /**

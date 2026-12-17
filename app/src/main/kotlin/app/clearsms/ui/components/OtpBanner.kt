@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.clearsms.R
 import app.clearsms.domain.model.OtpDisplaySize
+import app.clearsms.ui.theme.ALLO_CODE_FEATURES
 import app.clearsms.ui.theme.ClearSmsTheme
 
 /**
@@ -133,7 +133,7 @@ private fun OtpCode(
     // (M3 Text does not fold LocalTextStyle into an explicit style).
     val baseStyle =
         MaterialTheme.typography.displaySmall.merge(
-            TextStyle(fontSize = ceilingSp.sp, fontFamily = FontFamily.Monospace),
+            TextStyle(fontSize = ceilingSp.sp, fontFeatureSettings = ALLO_CODE_FEATURES),
         )
     val color = MaterialTheme.colorScheme.onPrimaryContainer
     val measurer = rememberTextMeasurer()

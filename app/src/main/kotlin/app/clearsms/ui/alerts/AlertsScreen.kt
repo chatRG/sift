@@ -62,6 +62,7 @@ import app.clearsms.ui.components.SenderAvatar
 import app.clearsms.ui.components.SiftTab
 import app.clearsms.ui.components.SwipeDismissSnackbarHost
 import app.clearsms.ui.finance.reminderGlyph
+import app.clearsms.ui.navigation.LocalFloatingNavClearance
 import app.clearsms.ui.navigation.PillConfig
 import app.clearsms.ui.navigation.ScrollToTopTitle
 import app.clearsms.ui.navigation.SearchSettingsActions
@@ -110,7 +111,7 @@ fun AlertsScreen(
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        snackbarHost = { SwipeDismissSnackbarHost(snackbarHostState) },
+        snackbarHost = { SwipeDismissSnackbarHost(snackbarHostState, aboveFloatingDock = true) },
         topBar = {
             LargeTopAppBar(
                 // Same "Clear SMS" title as the Inbox, tap-to-top included (see ScrollToTopTitle).
@@ -135,10 +136,11 @@ fun AlertsScreen(
             )
             return@Scaffold
         }
+        val dockClearance = LocalFloatingNavClearance.current
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(bottom = 16.dp),
+            contentPadding = PaddingValues(bottom = 16.dp + dockClearance),
         ) {
             // Every pill hidden = no pill row at all (shared PillConfig rule).
             if (state.pills.showsRow) {

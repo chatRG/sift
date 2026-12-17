@@ -71,6 +71,26 @@ MIT-licensed projects, pinned to exact commits:
 
 --------------------------------------------------------------------------
 
+Haze
+
+   Copyright 2024 Christopher Banes and the Haze project contributors.
+   Licensed under the Apache License, Version 2.0 (the same licence as this
+   app). Used for the floating dock's frosted-glass blur.
+
+--------------------------------------------------------------------------
+
+Allo typeface
+
+   Copyright 2026 Josh Puckett (https://joshpuckett.me)
+   Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+   Allo is licensed under the SIL Open Font License, Version 1.1. The full
+   licence text ships with the app at assets/allo-OFL.txt. The four static
+   cuts bundled in res/font are unmodified release files from
+   https://github.com/joshpuckett/allo (v1.0.3).
+
+--------------------------------------------------------------------------
+
 Trademark notice: bank, wallet and merchant logos are trademarks of their
 respective owners. The MIT licences above cover those projects' packaging
 and distribution of the files, not the marks themselves. The marks remain

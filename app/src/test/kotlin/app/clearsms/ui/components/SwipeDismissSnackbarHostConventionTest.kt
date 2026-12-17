@@ -89,7 +89,7 @@ class SwipeDismissSnackbarHostConventionTest {
         // dropped its host entirely.
         val hostUsers =
             kotlinSources()
-                .filter { it.readText().contains("SwipeDismissSnackbarHost(snackbarHostState)") }
+                .filter { it.readText().contains("SwipeDismissSnackbarHost(snackbarHostState") }
                 .map { it.name }
                 .sorted()
 

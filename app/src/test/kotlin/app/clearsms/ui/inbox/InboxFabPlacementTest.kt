@@ -125,11 +125,16 @@ class InboxFabPlacementTest {
     }
 
     @Test
-    fun `under a floating FAB the list reserves at least the footprint so every row can scroll clear`() {
-        val floating = InboxFabPlacement.listBottomPadding(FabPlacement.FLOATING)
-        assertThat(floating).isAtLeast(InboxFabPlacement.FabFootprint)
-        assertThat(floating).isEqualTo(88.dp)
-        // Nothing floats, nothing is reserved: no dead strip under the list.
+    fun `under a floating FAB the list reserves the dock plus the footprint so every row can scroll clear`() {
+        val dock = 90.dp
+        val floating = InboxFabPlacement.listBottomPadding(FabPlacement.FLOATING, dock)
+        assertThat(floating).isAtLeast(InboxFabPlacement.FabFootprint + dock)
+        assertThat(floating).isEqualTo(162.dp)
+        // With the action in the app bar only the dock's room is reserved;
+        // nothing floats over the list.
+        assertThat(InboxFabPlacement.listBottomPadding(FabPlacement.APP_BAR, dock)).isEqualTo(dock)
+        // No dock (a single-section app) and nowhere for the FAB to float:
+        // no dead strip.
         assertThat(InboxFabPlacement.listBottomPadding(FabPlacement.APP_BAR)).isEqualTo(0.dp)
     }
 
@@ -175,7 +180,7 @@ class InboxFabPlacementTest {
 
     @Test
     fun `the list's bottom clearance comes from the rule`() {
-        assertThat(inbox).contains("PaddingValues(bottom = InboxFabPlacement.listBottomPadding(fabPlacement))")
+        assertThat(inbox).contains("PaddingValues(bottom = InboxFabPlacement.listBottomPadding(fabPlacement, dockClearance))")
         assertThat(inbox).contains("contentPadding = listClearance")
     }
 

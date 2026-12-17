@@ -1,6 +1,7 @@
 package app.clearsms.ui.components
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.LocalTextStyle
@@ -22,7 +23,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.dp
 import app.clearsms.R
+import app.clearsms.ui.navigation.LocalFloatingNavClearance
 
 /**
  * The app's one snackbar host: a [SnackbarHost] whose snackbars can be swiped
@@ -50,8 +53,17 @@ import app.clearsms.R
 fun SwipeDismissSnackbarHost(
     hostState: SnackbarHostState,
     modifier: Modifier = Modifier,
+    /** True on the tab screens, where the floating dock sits under the snackbar. */
+    aboveFloatingDock: Boolean = false,
 ) {
-    SnackbarHost(hostState = hostState, modifier = modifier) { data ->
+    // Tab screens lift their snackbars above the floating dock; routes
+    // without a dock (conversation, composer, archive, bin) keep the plain
+    // bottom placement.
+    val dockInset = if (aboveFloatingDock) LocalFloatingNavClearance.current else 0.dp
+    SnackbarHost(
+        hostState = hostState,
+        modifier = modifier.padding(bottom = dockInset),
+    ) { data ->
         key(data) {
             val swipeState = rememberSwipeToDismissBoxState()
             LaunchedEffect(swipeState.currentValue) {

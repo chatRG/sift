@@ -5,6 +5,15 @@ https://github.com/itsluminous/ClearSMS under the Apache License 2.0. This file
 records the modifications, as required by section 4(b) of that licence. It is
 not a complete commit log; see the repository history for that.
 
+## Changed
+
+- **Interface.** Allo (SIL OFL 1.1) is now the only typeface: every Material
+  type role, OTP code, transaction amount, regex preview and notification
+  layout uses it, with tabular figures for anything read digit by digit. The
+  bottom navigation is a floating frosted-glass dock (Haze) over the content;
+  tab lists, the compose FAB and snackbars reserve its clearance. Wallpaper
+  dynamic color is opt-in rather than on by default.
+
 ## Added
 
 - **Spam filter.** A dedicated Spam folder, a "Report spam" / "Not spam"

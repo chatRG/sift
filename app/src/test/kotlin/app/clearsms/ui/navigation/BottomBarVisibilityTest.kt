@@ -120,17 +120,18 @@ class BottomBarVisibilityTest {
     private val shell = File("src/main/kotlin/app/clearsms/ui/navigation/ClearSmsApp.kt").readText()
 
     @Test
-    fun `the bar slot animates in - keyed on the target, on the shared content spec`() {
+    fun `the floating dock animates in - keyed on the target, on the shared content spec`() {
         // AnimatedVisibility keyed on the pure decision...
         assertThat(shell).contains("visible = BottomBarVisibility.isVisible(currentRoute, sections)")
-        // ...entering on the SAME spec as the route crossfade (fade so the
-        // bar's opacity tracks the incoming content, expand so the growing
-        // slot pushes the outgoing screen up - overlap impossible).
+        // ...entering on the SAME spec as the route crossfade. The dock FLOATS,
+        // so it fades and rises a little; it must never animate a layout
+        // property and resize the screen underneath it.
         assertThat(shell).contains("fadeIn(BottomBarVisibility.contentTransitionSpec())")
-        assertThat(shell).contains("expandVertically(BottomBarVisibility.contentTransitionSpec())")
-        // ...and leaving instantly on forward navigation (chrome removed
-        // early overlaps nothing; both prior versions behaved this way).
-        assertThat(shell).contains("exit = shrinkVertically(snap()) + fadeOut(snap())")
+        assertThat(shell).contains("slideInVertically(BottomBarVisibility.contentTransitionSpec())")
+        assertThat(shell).doesNotContain("expandVertically(")
+        assertThat(shell).doesNotContain("shrinkVertically(")
+        // ...and leaving instantly on forward navigation.
+        assertThat(shell).contains("exit = fadeOut(snap())")
     }
 
     @Test

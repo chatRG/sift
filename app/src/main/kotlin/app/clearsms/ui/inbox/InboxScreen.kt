@@ -112,6 +112,7 @@ import app.clearsms.ui.components.SwipeableMessageItem
 import app.clearsms.ui.components.TooltipIconButton
 import app.clearsms.ui.components.awaitingFirstPage
 import app.clearsms.ui.components.defaultLabel
+import app.clearsms.ui.navigation.LocalFloatingNavClearance
 import app.clearsms.ui.navigation.ScrollToTopTitle
 import app.clearsms.ui.navigation.SearchSettingsActions
 import app.clearsms.ui.rules.SenderRuleDialog
@@ -287,6 +288,9 @@ fun InboxScreen(
                 .toDp()
         }
     val fabPlacement = InboxFabPlacement.placement(windowHeight)
+    // The floating dock's room, from the shell. The FAB sits above the dock,
+    // and the list reserves both.
+    val dockClearance = LocalFloatingNavClearance.current
     // The one selected row, resolved once for the selection bar's
     // single-thread actions (mute, report spam, block, always-sort-as).
     val singleSelectedItem =
@@ -297,7 +301,7 @@ fun InboxScreen(
         }
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        snackbarHost = { SwipeDismissSnackbarHost(snackbarHostState) },
+        snackbarHost = { SwipeDismissSnackbarHost(snackbarHostState, aboveFloatingDock = true) },
         topBar = {
             if (selection.active) {
                 InboxSelectionBar(
@@ -399,6 +403,7 @@ fun InboxScreen(
             if (!selection.active && !snackbarShowing && fabPlacement == FabPlacement.FLOATING) {
                 FloatingActionButton(
                     onClick = onCompose,
+                    modifier = Modifier.padding(bottom = dockClearance),
                     elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 2.dp),
                 ) {
                     Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.action_compose))
@@ -417,9 +422,10 @@ fun InboxScreen(
             val awaitingFirstPage = listState.awaitingFirstPage(items)
             // Under a floating FAB every row - the last conversation, a
             // second stacked banner - can be scrolled clear of it
-            // (InboxFabPlacement.ListClearance); with the action in the app
-            // bar nothing floats and nothing is reserved.
-            val listClearance = PaddingValues(bottom = InboxFabPlacement.listBottomPadding(fabPlacement))
+            // (InboxFabPlacement.listBottomPadding) plus the floating dock's
+            // clearance; with the action in the app bar only the dock's room
+            // is reserved.
+            val listClearance = PaddingValues(bottom = InboxFabPlacement.listBottomPadding(fabPlacement, dockClearance))
             // Issue #63: until the settings have been READ, the whole body is
             // preference-derived defaults (the built-in pill set, an Unread
             // switch that may be hidden, swipe actions, the OTP banner's

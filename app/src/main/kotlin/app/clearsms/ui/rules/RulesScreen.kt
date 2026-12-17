@@ -50,7 +50,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,6 +59,7 @@ import app.clearsms.ui.components.EmptyState
 import app.clearsms.ui.components.SwipeDismissSnackbarHost
 import app.clearsms.ui.components.TooltipIconButton
 import app.clearsms.ui.components.displayName
+import app.clearsms.ui.theme.ALLO_CODE_FEATURES
 
 /** Rule management: builtin/user groups, enable toggles, SAF import/export, share. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -412,7 +412,7 @@ private fun DetailField(
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+            style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = ALLO_CODE_FEATURES),
         )
     }
 }

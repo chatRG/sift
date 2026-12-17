@@ -2,8 +2,6 @@ package app.clearsms.ui.navigation
 
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.tween
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import app.clearsms.domain.model.EnabledSections
 
 /**
@@ -25,16 +23,12 @@ import app.clearsms.domain.model.EnabledSections
  *     route is a top-level tab and the section toggles leave two or more
  *     tabs to switch between ([EnabledSections.showBottomBar]).
  *  2. WHEN it is on the glass - the animation clock, not a boolean. The
- *     shell wraps the bar in an AnimatedVisibility whose enter runs
- *     fadeIn + expandVertically on [contentTransitionSpec] - the SAME spec
- *     the NavHost's route crossfade uses - so the bar arrives in step with
- *     the incoming tab content: never gated on the transition completing,
- *     and never ahead of it. Because the slot EXPANDS (the scaffold padding
- *     grows with it), the outgoing screen is laid out above the bar at
- *     every frame - the bar cannot draw OVER the conversation by
- *     construction. Exit stays instant (snap): removing chrome early
- *     overlaps nothing, which is the forward behaviour both earlier
- *     versions already had and nobody reported against.
+ *     shell wraps the dock in an AnimatedVisibility whose enter runs
+ *     fadeIn + a short slide up on [contentTransitionSpec] - the SAME spec
+ *     the NavHost's route crossfade uses - so the dock arrives in step with
+ *     the incoming tab content. The dock FLOATS over the content rather than
+ *     occupying a scaffold slot, so its arrival never resizes the screen
+ *     beneath it; exit still snaps, which overlaps nothing.
  *
  * No timers, no delays, no tuned offsets: the one number below is the
  * length of the route crossfade, named ONCE so the two animations share a
@@ -105,48 +99,4 @@ object BottomBarVisibility {
      * flips it is the route being left.
      */
     fun animatesEnter(outgoingRoute: String?): Boolean = outgoingRoute != null
-
-    /**
-     * The bottom inset a TOP-LEVEL TAB screen lays out with - the bar's
-     * SETTLED height whenever the section toggles produce a bar at all,
-     * regardless of what the bar's slot is doing this frame (issue #47).
-     *
-     * The slot above is what makes the bar arrive with its tab and never
-     * overlap a conversation, but it is also an ANIMATED height, and the
-     * scaffold's content padding followed it - so a tab's viewport changed
-     * during both halves of a conversation round trip:
-     *  - forward, the slot snaps to zero while the inbox is still on the
-     *    glass for its whole fade-out; the list grows by the bar's height,
-     *    a list scrolled to its END fills the new space by scrolling BACK,
-     *    and that shifted position is what NavHost saves for the entry;
-     *  - back, the slot expands from zero, so the restored list first
-     *    measures a full-height viewport and is then squeezed by the bar's
-     *    height over the crossfade - and a list never scrolls FORWARD to
-     *    keep its end in view, so the last row ends up beneath the bar.
-     * A tab's inset therefore must not depend on the slot: it is the bar's
-     * resting height (measured from the bar itself, so no Material constant
-     * is duplicated) for as long as the sections say there IS a bar, and
-     * exactly zero otherwise - a stale measurement can never leave a gap
-     * once the bar is gone for good.
-     *
-     * Non-tab routes keep the animated slot padding: the arriving bar still
-     * pushes an outgoing conversation up, so it cannot draw over it.
-     */
-    fun tabContentInset(
-        sections: EnabledSections,
-        settledBarHeight: Dp,
-    ): Dp = if (sections.showBottomBar) settledBarHeight else 0.dp
-
-    /**
-     * What a tab screen adds ON TOP of the scaffold's slot padding
-     * ([slotHeight], the bar's animated height this frame) so its total
-     * inset is exactly [tabContentInset]: the shortfall while the slot is
-     * snapped away (outgoing tab) or still expanding (incoming tab), and
-     * zero once the bar is at rest - never a permanent gap, never negative.
-     */
-    fun tabInsetTopUp(
-        sections: EnabledSections,
-        settledBarHeight: Dp,
-        slotHeight: Dp,
-    ): Dp = (tabContentInset(sections, settledBarHeight) - slotHeight).coerceAtLeast(0.dp)
 }

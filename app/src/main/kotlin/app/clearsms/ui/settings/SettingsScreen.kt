@@ -66,7 +66,6 @@ import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -106,6 +105,7 @@ import app.clearsms.ui.conversation.ConversationSelectionBarLayout
 import app.clearsms.ui.conversation.MessageSelectionAction
 import app.clearsms.ui.finance.displayName
 import app.clearsms.ui.navigation.PillConfig
+import app.clearsms.ui.theme.ALLO_CODE_FEATURES
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -2224,8 +2224,11 @@ private fun OtpSizeDialog(
                             Text(otpSizeLabel(size))
                             Text(
                                 text = "123456",
-                                fontFamily = FontFamily.Monospace,
-                                fontSize = otpPreviewFontSp(size).sp,
+                                style =
+                                    MaterialTheme.typography.displaySmall.copy(
+                                        fontSize = otpPreviewFontSp(size).sp,
+                                        fontFeatureSettings = ALLO_CODE_FEATURES,
+                                    ),
                             )
                         }
                     }

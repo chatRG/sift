@@ -37,12 +37,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.clearsms.R
 import app.clearsms.diagnostics.ReportWindow
+import app.clearsms.ui.theme.ALLO_CODE_FEATURES
 import kotlinx.coroutines.launch
 
 /**
@@ -193,8 +193,7 @@ fun DiagnosticsScreen(
             ) {
                 Text(
                     text = state.preview,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
+                    style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = ALLO_CODE_FEATURES),
                     softWrap = false,
                 )
             }

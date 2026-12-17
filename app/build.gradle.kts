@@ -357,6 +357,8 @@ dependencies {
     // permission). checkReleaseApkNoHttpClient guards this.
     implementation(libs.coil.compose)
     implementation(libs.accompanist.permissions)
+    // Frosted glass for the floating bottom dock (Android 12+; tinted scrim below).
+    implementation(libs.haze)
 
     // Material Components (provides the XML Theme.Material3.* parent used in themes.xml)
     implementation(libs.google.material)

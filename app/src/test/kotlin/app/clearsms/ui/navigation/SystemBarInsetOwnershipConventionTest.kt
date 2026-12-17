@@ -8,7 +8,7 @@ import java.io.File
  * Source contract for edge-to-edge system-bar insets: ONE owner per inset.
  *
  * The bars own the system-bar insets - each screen's TopAppBar pads for the
- * status bar, and the shell's NavigationBar pads for the system navigation
+ * status bar, and the floating dock pads for the system navigation
  * bar. Applying the same inset a second time (the shell's default
  * contentWindowInsets, or an explicit inset modifier in screen content)
  * produced an inset-high dead strip under the status bar on every screen
@@ -93,6 +93,9 @@ class SystemBarInsetOwnershipConventionTest {
             setOf(
                 "ui/components/MessageComposerBar.kt",
                 "ui/navigation/ClearSmsApp.kt",
+                // The floating dock is the bottom-most chrome: it pads for
+                // the navigation bar itself, exactly as the old slot did.
+                "ui/navigation/FloatingGlassNav.kt",
             )
         val forbidden =
             listOf(

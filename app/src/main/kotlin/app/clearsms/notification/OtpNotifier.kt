@@ -120,7 +120,9 @@ class OtpNotifier
                     .setCustomContentView(codeView(R.layout.notification_otp, title, senderName, displaySize))
                     .setCustomBigContentView(
                         codeView(R.layout.notification_otp_big, title, senderName, displaySize)
-                            .apply { setTextViewText(R.id.otp_body, message.body) },
+                            .apply {
+                                setTextViewText(R.id.otp_body, message.body)
+                            },
                     ).setPriority(NotificationCompat.PRIORITY_HIGH)
                     .setCategory(NotificationCompat.CATEGORY_MESSAGE)
                     .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)

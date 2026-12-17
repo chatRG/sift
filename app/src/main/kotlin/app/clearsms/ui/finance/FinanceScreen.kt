@@ -86,6 +86,7 @@ import app.clearsms.ui.components.MaskedAmountText
 import app.clearsms.ui.components.SenderAvatar
 import app.clearsms.ui.components.SiftTab
 import app.clearsms.ui.components.SwipeDismissSnackbarHost
+import app.clearsms.ui.navigation.LocalFloatingNavClearance
 import app.clearsms.ui.navigation.PillConfig
 import app.clearsms.ui.navigation.ScrollToTopTitle
 import app.clearsms.ui.navigation.SearchSettingsActions
@@ -147,7 +148,7 @@ fun FinanceScreen(
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        snackbarHost = { SwipeDismissSnackbarHost(snackbarHostState) },
+        snackbarHost = { SwipeDismissSnackbarHost(snackbarHostState, aboveFloatingDock = true) },
         topBar = {
             LargeTopAppBar(
                 // Same "Clear SMS" title as the Inbox, tap-to-top included (see ScrollToTopTitle).
@@ -178,10 +179,17 @@ fun FinanceScreen(
             )
             return@Scaffold
         }
+        val dockClearance = LocalFloatingNavClearance.current
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
+            contentPadding =
+                PaddingValues(
+                    start = 16.dp,
+                    top = 16.dp,
+                    end = 16.dp,
+                    bottom = 16.dp + dockClearance,
+                ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "summary") {

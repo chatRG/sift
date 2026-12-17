@@ -10,9 +10,11 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
+import app.clearsms.R
 import app.clearsms.ui.components.AvatarStyle
 import app.clearsms.ui.components.BUNDLED_LOGO_DIR
 import app.clearsms.ui.components.BrandCategory
@@ -73,6 +75,16 @@ class SenderIconFactory internal constructor(
 
     /** Render-once cache for generated tiles, keyed by what they draw. */
     private val tiles = ConcurrentHashMap<TileKey, Bitmap>()
+
+    /**
+     * Allo Bold for generated monograms, loaded once. The notification shade
+     * and launcher shortcuts cannot see a Compose font family, so the same
+     * family is handed to the canvas here; a missing resource degrades to the
+     * platform's bold face rather than a blank tile.
+     */
+    private val monogramTypeface: Typeface by lazy {
+        ResourcesCompat.getFont(context, R.font.allo_bold) ?: Typeface.DEFAULT_BOLD
+    }
 
     /** Icon for [sender], for MessagingStyle [androidx.core.app.Person]s. */
     fun iconFor(sender: NotificationSender): IconCompat = IconCompat.createWithBitmap(largeIconFor(sender))
@@ -150,7 +162,7 @@ class SenderIconFactory internal constructor(
 
     private fun tileFor(sender: NotificationSender): Bitmap {
         val key = tileKeyFor(sender)
-        return tiles.computeIfAbsent(key) { tileBitmap(it.monogram, it.colorArgb, it.badge) }
+        return tiles.computeIfAbsent(key) { tileBitmap(it.monogram, it.colorArgb, it.badge, textTypeface = monogramTypeface) }
     }
 
     /**
@@ -259,8 +271,9 @@ class SenderIconFactory internal constructor(
             colorArgb: Int,
             badge: Char? = null,
             sizePx: Int = ICON_SIZE_PX,
+            textTypeface: Typeface = Typeface.DEFAULT_BOLD,
         ): Bitmap {
-            val bitmap = monogramBitmap(monogram, colorArgb, sizePx)
+            val bitmap = monogramBitmap(monogram, colorArgb, sizePx, textTypeface)
             if (badge == null) return bitmap
             val canvas = Canvas(bitmap)
             val radius = sizePx * 0.17f
@@ -276,7 +289,7 @@ class SenderIconFactory internal constructor(
                         } else {
                             android.graphics.Color.WHITE
                         }
-                    typeface = Typeface.DEFAULT_BOLD
+                    typeface = textTypeface
                     textSize = radius
                     textAlign = Paint.Align.CENTER
                 }
@@ -293,6 +306,7 @@ class SenderIconFactory internal constructor(
             monogram: String,
             backgroundArgb: Int,
             sizePx: Int = ICON_SIZE_PX,
+            textTypeface: Typeface = Typeface.DEFAULT_BOLD,
         ): Bitmap {
             val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap)
@@ -306,7 +320,7 @@ class SenderIconFactory internal constructor(
                         } else {
                             android.graphics.Color.WHITE
                         }
-                    typeface = Typeface.DEFAULT_BOLD
+                    typeface = textTypeface
                     textSize = sizePx * (if (monogram.length > 2) 0.30f else 0.42f)
                     textAlign = Paint.Align.CENTER
                 }

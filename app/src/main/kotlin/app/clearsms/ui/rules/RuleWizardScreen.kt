@@ -51,7 +51,6 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -65,6 +64,7 @@ import app.clearsms.domain.rules.SuggestedToken
 import app.clearsms.domain.rules.TokenKind
 import app.clearsms.ui.components.displayName
 import app.clearsms.ui.components.extractKeyLabel
+import app.clearsms.ui.theme.ALLO_CODE_FEATURES
 
 /*
  * The rule-JSON ids a wizard chip SELECTS (what `action.category` /
@@ -349,7 +349,7 @@ private fun ExtractionStep(
                         Text(text = extractKeyLabel(key), style = MaterialTheme.typography.bodyMedium)
                         Text(
                             text = value,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = ALLO_CODE_FEATURES),
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -468,7 +468,7 @@ private fun ConditionsStep(
                 if (state.composedSenderPattern.isNotBlank()) {
                     Text(
                         text = state.composedSenderPattern,
-                        style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                        style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = ALLO_CODE_FEATURES),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -509,7 +509,7 @@ private fun TestStep(
             SelectionContainer {
                 Text(
                     text = state.effectiveBodyPattern,
-                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                    style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = ALLO_CODE_FEATURES),
                 )
             }
         }
@@ -565,7 +565,7 @@ private fun TestStep(
                 onValueChange = viewModel::onPatternOverrideChange,
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.rule_wizard_body_pattern)) },
-                textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                textStyle = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = ALLO_CODE_FEATURES),
                 isError = patternError,
                 minLines = 2,
             )
@@ -744,7 +744,7 @@ private fun ExtractedValues(result: CategorizationResult?) {
             Text(text = key, style = MaterialTheme.typography.bodyMedium)
             Text(
                 text = value,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = ALLO_CODE_FEATURES),
                 fontWeight = FontWeight.SemiBold,
             )
         }
