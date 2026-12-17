@@ -1,9 +1,9 @@
 # Building Sift
 
-Requirements: JDK 17+ and the Android SDK (compileSdk 35). The Android Gradle
-plugin (9.x, with its built-in Kotlin support) also needs SDK build-tools
-36.0.0; Gradle installs it on first build if the SDK manager's licences are
-accepted.
+Requirements: JDK 17+ and the Android SDK (compileSdk 37, so platform 37). The
+Android Gradle plugin (9.x, with its built-in Kotlin support) also needs SDK
+build-tools 36.0.0 or newer; Gradle installs it on first build if the SDK
+manager's licences are accepted.
 
 ```bash
 # from your clone of this repository

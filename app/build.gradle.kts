@@ -24,11 +24,11 @@ val hasReleaseSigning =
 
 android {
     namespace = "app.clearsms"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "app.sift.sms"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 35
         versionCode = 75
         versionName = "0.25.0"
@@ -105,7 +105,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-        // java.time and other modern JDK APIs are used with minSdk 23.
+        // java.time and other modern JDK APIs are used with minSdk 24.
         isCoreLibraryDesugaringEnabled = true
     }
 
@@ -363,7 +363,7 @@ dependencies {
     // Material Components (provides the XML Theme.Material3.* parent used in themes.xml)
     implementation(libs.google.material)
 
-    // Desugaring (java.time on minSdk 23)
+    // Desugaring (java.time on minSdk 24)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     // Unit tests

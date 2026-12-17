@@ -21,7 +21,7 @@ Sift is fully offline: the app does not request the `INTERNET` permission and sh
 
 ## Build
 
-Requires JDK 17 and the Android SDK with platform 35. Gradle 9.7.1 comes from the wrapper; the build uses AGP 9.1.1 and Kotlin 2.3.21, with `compileSdk` 35 and `minSdk` 23.
+Requires JDK 17 and the Android SDK with platform 37. Gradle 9.9.1 comes from the wrapper; the build uses AGP 9.1.1 and Kotlin 2.3.21, with `compileSdk` 37 and `minSdk` 24 (Android 7.0).
 
 ```bash
 # if ANDROID_HOME is not set

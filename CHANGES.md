@@ -13,6 +13,9 @@ not a complete commit log; see the repository history for that.
   bottom navigation is a floating frosted-glass dock (Haze) over the content;
   tab lists, the compose FAB and snackbars reserve its clearance. Wallpaper
   dynamic color is opt-in rather than on by default.
+- **Build.** `compileSdk` is 37 and `minSdk` is 24 (Android 7.0), raised to
+  match the current AndroidX and Compose releases; building needs SDK
+  platform 37.
 
 ## Added
 

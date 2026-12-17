@@ -40,8 +40,8 @@ The repository also carries Hindi in Latin script - Hinglish, the way Indians
 text: English UI nouns on Hindi grammar, not a respelling of `values-hi`. A
 script variant has no two-letter code, so its directory uses the BCP 47
 `b+<language>+<Script>` form, `values-b+hi+Latn` for the `hi-Latn` tag; the
-`b+` qualifier needs Android 7.0 (API 24), so on API 23 that locale falls back
-to English. The style rules for that register (which words stay English, fixed
+`b+` qualifier needs Android 7.0 (API 24), Sift's minimum, so it always
+applies. The style rules for that register (which words stay English, fixed
 spellings, polite *aap* register) are summarised at the top of its
 `strings.xml`.
 
@@ -191,7 +191,7 @@ language either way:
   so adding your directory is enough - nothing to register by hand.
 - **Device language**: *Settings → System → Languages & input → Languages*
   and move your language to the top. This works on every Android version
-  Sift supports (6.0+).
+  Sift supports (7.0+).
 
 Open every screen you translated - long words can overflow buttons and
 notification titles that were sized for English. Run the full check before
