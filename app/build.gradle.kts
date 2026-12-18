@@ -8,6 +8,16 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Hilt 2.61's aggregating Java compile reads Kotlin class metadata through
+// Dagger's kotlin-metadata-jvm 2.3.x, which cannot parse the 2.5 metadata the
+// Kotlin 2.5 compiler emits ("maximum supported version is 2.4.0"). Force the
+// tool classpath onto the matching kotlin-metadata-jvm so Hilt can read it.
+configurations.matching { it.name.startsWith("hiltAnnotationProcessor") }.configureEach {
+    resolutionStrategy {
+        force("org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.versions.kotlin.get()}")
+    }
+}
+
 // Release signing is driven entirely by environment variables so that the same
 // build file works everywhere: in CI with the signing secrets configured the
 // release APKs come out signed, while local builds (and forks / PRs without
@@ -24,11 +34,14 @@ val hasReleaseSigning =
 
 android {
     namespace = "app.clearsms"
-    compileSdk = 37
+    // API 37.1: Compose 1.13, Coil 3.7 and Haze 2.3 require it in AAR metadata.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "app.sift.sms"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 35
         versionCode = 76
         versionName = "0.26.0"
@@ -105,7 +118,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-        // java.time and other modern JDK APIs are used with minSdk 24.
+        // java.time and other modern JDK APIs are used with minSdk 26.
         isCoreLibraryDesugaringEnabled = true
     }
 
@@ -359,11 +372,16 @@ dependencies {
     implementation(libs.accompanist.permissions)
     // Frosted glass for the floating bottom dock (Android 12+; tinted scrim below).
     implementation(libs.haze)
+    implementation(libs.haze.blur)
+    // On-device Gemini Nano (ML Kit GenAI/AICore) for the optional cleanup
+    // suggestions. Only runs when the user taps "Sort with on-device AI" in a
+    // review screen; never decategorises or deletes by itself.
+    implementation(libs.mlkit.genai.prompt)
 
     // Material Components (provides the XML Theme.Material3.* parent used in themes.xml)
     implementation(libs.google.material)
 
-    // Desugaring (java.time on minSdk 24)
+    // Desugaring (java.time on minSdk 26)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     // Unit tests

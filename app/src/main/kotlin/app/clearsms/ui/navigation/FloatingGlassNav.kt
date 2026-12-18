@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,10 +36,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.HazeStyle
-import dev.chrisbanes.haze.HazeTint
-import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.hazeBlur
 
 /**
  * The floating glass dock's geometry, named once so the shell, the lists and
@@ -97,6 +99,16 @@ internal fun FloatingGlassNav(
                 MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (dark) 0.25f else 0.55f),
             ),
         )
+    val blurStyle =
+        remember(surface, dark) {
+            HazeBlurStyle {
+                blurRadius(30.dp)
+                noiseFactor(0.04f)
+                backgroundColor(surface.copy(alpha = if (dark) 0.48f else 0.55f))
+                colorEffects(listOf(HazeColorEffect.tint(surface.copy(alpha = 0.20f))))
+                fallbackColorEffect(HazeColorEffect.tint(surface.copy(alpha = 0.94f)))
+            }
+        }
     Box(
         modifier =
             modifier
@@ -105,16 +117,9 @@ internal fun FloatingGlassNav(
                 .padding(horizontal = FloatingNav.HorizontalMargin, vertical = FloatingNav.BottomMargin)
                 .heightIn(min = FloatingNav.BarHeight)
                 .clip(shape)
-                .hazeEffect(
-                    state = hazeState,
-                    style =
-                        HazeStyle(
-                            backgroundColor = surface.copy(alpha = if (dark) 0.48f else 0.55f),
-                            tints = listOf(HazeTint(surface.copy(alpha = 0.20f))),
-                            blurRadius = 30.dp,
-                            noiseFactor = 0.04f,
-                            fallbackTint = HazeTint(surface.copy(alpha = 0.94f)),
-                        ),
+                .hazeBlur(
+                    input = HazeInput.Sources(hazeState),
+                    style = blurStyle,
                 ).border(1.dp, rim, shape)
                 .background(surface.copy(alpha = if (dark) 0.10f else 0.06f)),
     ) {

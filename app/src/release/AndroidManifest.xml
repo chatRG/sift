@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ML Kit GenAI's transitive datatransport AAR declares INTERNET. Sift
+         stays offline, so the variant overlay strips it from the merged
+         manifest; the app never requests INTERNET. (ACCESS_NETWORK_STATE is
+         declared by androidx.work and stays - WorkManager uses it for
+         network constraints.) -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+</manifest>
