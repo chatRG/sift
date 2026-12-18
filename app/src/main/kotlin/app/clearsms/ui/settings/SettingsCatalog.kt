@@ -93,6 +93,11 @@ enum class SettingsItem(
 ) {
     ARCHIVED(SettingsSection.MESSAGES, R.string.settings_archived),
     RECYCLE_BIN(SettingsSection.MESSAGES, R.string.settings_recycle_bin),
+
+    // Message cleanup: per-category auto-delete rules and the manual review
+    // flow. Directly under the recycle bin it feeds - both manage old
+    // messages leaving the inbox, and cleanup history points at the bin.
+    MESSAGE_CLEANUP(SettingsSection.MESSAGES, R.string.settings_message_cleanup),
     BLOCK_LIST(SettingsSection.MESSAGES, R.string.settings_block_list),
 
     // Muted senders: the quiet middle between normal delivery and blocking

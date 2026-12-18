@@ -142,6 +142,7 @@ class SettingsCatalogTest {
             .containsExactly(
                 "Archived messages",
                 "Recycle bin",
+                "Message cleanup",
                 "Block & allow list",
                 // The gentler sibling of the block list, directly under it.
                 "Muted senders",
@@ -307,6 +308,9 @@ class SettingsCatalogTest {
                 // Messages section, right after Archived: the recycle bin
                 // toggle + entry point (30-day retention, default OFF).
                 "Recycle bin",
+                // Messages section: the Message cleanup screen (per-category
+                // rules + manual review), directly under the recycle bin.
+                "Message cleanup",
                 // Backup & restore: the automatic-backup directory row that
                 // gates the backup frequency.
                 "Backup location",
@@ -366,7 +370,7 @@ class SettingsCatalogTest {
             )
         val allTitles = SettingsItem.entries.map(::title)
 
-        // No row lost, none dropped: 32 survivors + 31 additions = 63 rows.
+        // No row lost, none dropped: 32 survivors + 30 additions = 62 rows.
         // The split into sub-screens moved rows; it added and removed none.
         assertThat(allTitles.sorted()).isEqualTo((preReorgRows + newRows).sorted())
         // No duplicates: "Pill order" and "Visible pills" legitimately appear
@@ -397,6 +401,15 @@ class SettingsCatalogTest {
         assertThat(messagesRows.indexOf(SettingsItem.RECYCLE_BIN))
             .isEqualTo(messagesRows.indexOf(SettingsItem.ARCHIVED) + 1)
         assertThat(search("recycle bin")).containsExactly(SettingsItem.RECYCLE_BIN)
+    }
+
+    @Test
+    fun `message cleanup row sits after the recycle bin and is searchable`() {
+        val messagesRows = SettingsItem.entries.filter { it.section == SettingsSection.MESSAGES }
+        assertThat(messagesRows.indexOf(SettingsItem.MESSAGE_CLEANUP))
+            .isEqualTo(messagesRows.indexOf(SettingsItem.RECYCLE_BIN) + 1)
+        assertThat(search("cleanup")).containsExactly(SettingsItem.MESSAGE_CLEANUP)
+        assertThat(context.getString(R.string.settings_message_cleanup)).isEqualTo("Message cleanup")
     }
 
     @Test

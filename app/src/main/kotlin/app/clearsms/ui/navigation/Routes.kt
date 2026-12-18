@@ -1,6 +1,7 @@
 package app.clearsms.ui.navigation
 
 import android.net.Uri
+import app.clearsms.domain.model.CleanupGroup
 import app.clearsms.ui.settings.SettingsItem
 import app.clearsms.ui.settings.SettingsSection
 
@@ -54,6 +55,14 @@ object Routes {
     const val PERMISSIONS_INFO = "settings/permissions"
     const val DIAGNOSTICS = "settings/diagnostics"
     const val RULES = "rules"
+    const val MESSAGE_CLEANUP = "message-cleanup"
+    const val CLEANUP_REVIEW = "cleanup/review/{group}?hours={hours}"
+
+    /** Opens the review list for [group], filtered to messages older than [hours] (null = all ages). */
+    fun cleanupReview(
+        group: CleanupGroup,
+        hours: Long? = null,
+    ): String = "cleanup/review/${group.name}?hours=${hours ?: -1L}"
 
     const val CONVERSATION = "conversation/{threadId}?messageId={messageId}"
 

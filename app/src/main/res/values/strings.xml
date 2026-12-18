@@ -896,4 +896,124 @@
     <string name="extract_key_tracking_id">Tracking ID</string>
     <string name="transaction_type_debit">Debit</string>
     <string name="transaction_type_credit">Credit</string>
+    <!-- Message cleanup: settings row, overview screen, retention dialog and history.
+         User-facing text only; group/retention storage values are the enum names. -->
+    <string name="settings_message_cleanup">Message cleanup</string>
+    <string name="settings_message_cleanup_summary">Choose what auto-deletes and review old messages first</string>
+    <string name="cleanup_title">Message cleanup</string>
+    <string name="cleanup_intro">Review and delete old messages by category. Auto-delete rules only remove what you choose, and cleanup history records every run.</string>
+    <string name="cleanup_rules_header">Auto-delete rules</string>
+    <string name="cleanup_rules_note">Only OTP codes delete automatically by default, after 2 days. Every other category keeps messages forever unless you pick a time. Personal numbers &amp; contacts are never auto-deleted.</string>
+    <string name="cleanup_group_otp">OTP codes</string>
+    <string name="cleanup_group_spam">Spam</string>
+    <string name="cleanup_group_promotional">Promotional</string>
+    <string name="cleanup_group_business">Business</string>
+    <string name="cleanup_group_bank_bills">Bank &amp; bills</string>
+    <string name="cleanup_group_personal">Personal numbers &amp; contacts</string>
+    <string name="cleanup_group_personal_note">Never auto-deleted</string>
+    <string name="cleanup_retention_keep">Keep forever</string>
+    <string name="cleanup_retention_after">After %1$s</string>
+    <string name="cleanup_duration_24_hours">24 hours</string>
+    <string name="cleanup_duration_2_days">2 days</string>
+    <string name="cleanup_duration_3_days">3 days</string>
+    <string name="cleanup_duration_7_days">7 days</string>
+    <string name="cleanup_duration_30_days">30 days</string>
+    <string name="cleanup_duration_90_days">90 days</string>
+    <string name="cleanup_duration_180_days">180 days</string>
+    <string name="cleanup_duration_365_days">365 days</string>
+    <string name="cleanup_duration_hours">%1$d hours</string>
+    <string name="cleanup_age_all">All ages</string>
+    <string name="cleanup_age_hours">Older than %1$d hours</string>
+    <string name="cleanup_older_than">Older than %1$s</string>
+    <plurals name="cleanup_group_summary">
+        <item quantity="one">%1$d message · %2$s</item>
+        <item quantity="other">%1$d messages · %2$s</item>
+    </plurals>
+    <string name="cleanup_rule_keep_summary">Keep forever — no automatic deletion</string>
+    <string name="cleanup_rule_auto_summary">Auto-delete after %1$s · %2$d match now</string>
+    <string name="cleanup_preview_checking">Checking messages…</string>
+    <string name="cleanup_preview_would_delete">%1$d messages · %2$s would be deleted on the next automatic run</string>
+    <string name="cleanup_preview_keep">Nothing is deleted automatically</string>
+    <string name="cleanup_review_button">Review these messages</string>
+    <string name="cleanup_save_rule">Save rule</string>
+    <string name="cleanup_review_header">Review &amp; delete manually</string>
+    <string name="cleanup_keep_senders_header">Always-kept senders</string>
+    <string name="cleanup_keep_senders_empty">Mark a sender as Always keep in a review list and its messages are skipped by rules and AI.</string>
+    <plurals name="cleanup_keep_senders_count">
+        <item quantity="one">%1$d sender</item>
+        <item quantity="other">%1$d senders</item>
+    </plurals>
+    <string name="cleanup_history_header">Cleanup history</string>
+    <string name="cleanup_history_empty">No cleanups yet.</string>
+    <string name="cleanup_trigger_auto">Automatic</string>
+    <string name="cleanup_trigger_manual">Manual</string>
+    <string name="cleanup_history_rule">older than %1$s</string>
+    <string name="cleanup_history_bin_note">Moved messages stay in Recycle bin for 30 days.</string>
+
+    <!-- Message cleanup review list: filters, selection, AI suggestions, confirm and undo. -->
+    <string name="cleanup_review_title">Review %1$s</string>
+    <plurals name="cleanup_review_summary_all">
+        <item quantity="one">Showing %1$d message · %2$s · all ages</item>
+        <item quantity="other">Showing %1$d messages · %2$s · all ages</item>
+    </plurals>
+    <plurals name="cleanup_review_summary_older">
+        <item quantity="one">Showing %1$d message · %2$s · older than %3$s</item>
+        <item quantity="other">Showing %1$d messages · %2$s · older than %3$s</item>
+    </plurals>
+    <string name="cleanup_select_all">Select all (%1$d)</string>
+    <string name="cleanup_clear_selection">Clear selection</string>
+    <plurals name="cleanup_selected_summary">
+        <item quantity="one">%1$d selected · %2$s</item>
+        <item quantity="other">%1$d selected · %2$s</item>
+    </plurals>
+    <string name="cleanup_delete_selected">Delete selected…</string>
+    <string name="cleanup_review_empty">No messages match this filter.</string>
+    <string name="cleanup_review_more">More options</string>
+    <string name="cleanup_keep_sender_action">Always keep this sender</string>
+    <string name="cleanup_ai_badge_junk">On-device AI: likely junk</string>
+    <string name="cleanup_ai_badge_junk_reason">On-device AI: likely junk — %1$s</string>
+    <string name="cleanup_ai_badge_keep">On-device AI: looks fine</string>
+    <string name="cleanup_ai_badge_unsure">On-device AI: unsure</string>
+    <string name="cleanup_badge_finance">Finance entry kept</string>
+    <string name="cleanup_badge_reminder">Reminder kept</string>
+    <string name="cleanup_badge_live_reminder">Active bill reminder — kept from Select all</string>
+    <string name="cleanup_badge_pinned">Pinned sender</string>
+    <string name="cleanup_badge_draft">Has draft</string>
+    <string name="cleanup_badge_attachment">Attachment</string>
+    <string name="cleanup_badge_keep_sender">Always-kept sender</string>
+    <string name="cleanup_ai_caption">On-device AI can suggest which old messages look like junk. Suggestions only — nothing is deleted without your confirm.</string>
+    <string name="cleanup_ai_sort_button">Sort first 60 with on-device AI</string>
+    <string name="cleanup_ai_download">Download on-device AI model</string>
+    <string name="cleanup_ai_downloading">Downloading on-device AI model…</string>
+    <string name="cleanup_ai_downloading_bytes">%1$s downloaded</string>
+    <string name="cleanup_ai_unavailable">On-device AI isn’t available on this phone.</string>
+    <string name="cleanup_ai_sorting">Sorting %1$d of %2$d…</string>
+    <string name="cleanup_ai_suggestions_caption">On-device AI marked %1$d as likely junk · suggestions only</string>
+    <string name="cleanup_ai_select_junk">Select suggested junk</string>
+    <string name="cleanup_ai_error">On-device AI couldn’t sort these messages.</string>
+    <string name="cleanup_confirm_move_title">Move %1$d messages to Recycle bin?</string>
+    <string name="cleanup_confirm_delete_title">Delete %1$d messages permanently?</string>
+    <plurals name="cleanup_confirm_body_bin">
+        <item quantity="one">%1$d message (%2$s) will move to the Recycle bin and stay there for 30 days.</item>
+        <item quantity="other">%1$d messages (%2$s) will move to the Recycle bin and stay there for 30 days.</item>
+    </plurals>
+    <plurals name="cleanup_confirm_body_delete">
+        <item quantity="one">%1$d message (%2$s) will be permanently deleted. This cannot be undone.</item>
+        <item quantity="other">%1$d messages (%2$s) will be permanently deleted. This cannot be undone.</item>
+    </plurals>
+    <string name="cleanup_confirm_filter">Filter: %1$s</string>
+    <string name="cleanup_confirm_facts_both">Kept: %1$d finance entries, %2$d reminders.</string>
+    <string name="cleanup_confirm_facts_transactions">Kept: %1$d finance entries.</string>
+    <string name="cleanup_confirm_facts_reminders">Kept: %1$d reminders.</string>
+    <string name="cleanup_confirm_move_button">Move to Recycle bin</string>
+    <string name="cleanup_confirm_delete_button">Delete permanently</string>
+    <string name="cleanup_undo">Undo</string>
+    <plurals name="cleanup_deleted_to_bin">
+        <item quantity="one">Moved %1$d message to Recycle bin</item>
+        <item quantity="other">Moved %1$d messages to Recycle bin</item>
+    </plurals>
+    <plurals name="cleanup_deleted_permanently">
+        <item quantity="one">Deleted %1$d message permanently</item>
+        <item quantity="other">Deleted %1$d messages permanently</item>
+    </plurals>
 </resources>

@@ -52,6 +52,8 @@ import app.clearsms.R
 import app.clearsms.domain.model.EnabledSections
 import app.clearsms.domain.model.StartDestination
 import app.clearsms.ui.alerts.AlertsScreen
+import app.clearsms.ui.cleanup.CleanupReviewScreen
+import app.clearsms.ui.cleanup.MessageCleanupScreen
 import app.clearsms.ui.common.LocalTimeFormat
 import app.clearsms.ui.components.LocalLogoBackground
 import app.clearsms.ui.components.LocalMessageTextScale
@@ -551,6 +553,25 @@ private fun MainScaffold(
                 composable(Routes.PRIVACY_POLICY) { PrivacyPolicyScreen(onBack = { navController.popBackStack() }) }
                 composable(Routes.LICENSES) { LicensesScreen(onBack = { navController.popBackStack() }) }
                 composable(Routes.PERMISSIONS_INFO) { PermissionsInfoScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.MESSAGE_CLEANUP) {
+                    MessageCleanupScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpenReview = { group, hours -> navController.navigate(Routes.cleanupReview(group, hours)) },
+                    )
+                }
+                composable(
+                    route = Routes.CLEANUP_REVIEW,
+                    arguments =
+                        listOf(
+                            navArgument("group") { type = NavType.StringType },
+                            navArgument("hours") {
+                                type = NavType.LongType
+                                defaultValue = -1L
+                            },
+                        ),
+                ) {
+                    CleanupReviewScreen(onBack = { navController.popBackStack() })
+                }
                 composable(Routes.RULES) {
                     RulesScreen(
                         onBack = { navController.popBackStack() },
@@ -633,6 +654,7 @@ private fun settingsNavigation(navController: NavHostController) =
         onManageRules = { navController.navigate(Routes.RULES) },
         onArchived = { navController.navigate(Routes.ARCHIVED) },
         onRecycleBin = { navController.navigate(Routes.RECYCLE_BIN) },
+        onMessageCleanup = { navController.navigate(Routes.MESSAGE_CLEANUP) },
         onPermissions = { navController.navigate(Routes.PERMISSIONS_INFO) },
         onPrivacyPolicy = { navController.navigate(Routes.PRIVACY_POLICY) },
         onLicenses = { navController.navigate(Routes.LICENSES) },

@@ -171,6 +171,7 @@ class SettingsNavigation(
     val onManageRules: () -> Unit,
     val onArchived: () -> Unit,
     val onRecycleBin: () -> Unit,
+    val onMessageCleanup: () -> Unit,
     val onPermissions: () -> Unit,
     val onPrivacyPolicy: () -> Unit,
     val onLicenses: () -> Unit,
@@ -656,6 +657,7 @@ private fun SettingsRowsHost(
             onManageRules = navigation.onManageRules,
             onArchived = navigation.onArchived,
             onRecycleBin = navigation.onRecycleBin,
+            onMessageCleanup = navigation.onMessageCleanup,
             onPermissions = navigation.onPermissions,
             onPrivacyPolicy = navigation.onPrivacyPolicy,
             onLicenses = navigation.onLicenses,
@@ -1171,6 +1173,7 @@ private fun settingsRowEntries(
     onManageRules: () -> Unit,
     onArchived: () -> Unit,
     onRecycleBin: () -> Unit,
+    onMessageCleanup: () -> Unit,
     onPermissions: () -> Unit,
     onPrivacyPolicy: () -> Unit,
     onLicenses: () -> Unit,
@@ -1243,6 +1246,18 @@ private fun settingsRowEntries(
                             checked = state.recycleBinEnabled,
                             onClick = onRecycleBin,
                             onToggle = viewModel::setRecycleBinEnabled,
+                        )
+                    }
+                }
+
+                SettingsItem.MESSAGE_CLEANUP -> {
+                    val cleanupSummary = stringResource(R.string.settings_message_cleanup_summary)
+                    SettingsRowEntry(section, title, cleanupSummary) {
+                        ActionRow(
+                            icon = Icons.Outlined.DeleteSweep,
+                            title = title,
+                            subtitle = cleanupSummary,
+                            onClick = onMessageCleanup,
                         )
                     }
                 }
