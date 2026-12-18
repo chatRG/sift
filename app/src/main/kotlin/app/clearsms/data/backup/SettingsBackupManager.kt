@@ -113,6 +113,7 @@ internal object SettingsBackupCatalog {
             SettingsBackupEntry.StringEntry("theme"),
             SettingsBackupEntry.BooleanEntry("otp_auto_copy"),
             SettingsBackupEntry.StringEntry("otp_auto_delete_policy"),
+            SettingsBackupEntry.StringEntry("cleanup_retentions"),
             SettingsBackupEntry.StringEntry("otp_display_size"),
             SettingsBackupEntry.BooleanEntry("show_transaction_details"),
             SettingsBackupEntry.StringEntry("message_sort_order"),

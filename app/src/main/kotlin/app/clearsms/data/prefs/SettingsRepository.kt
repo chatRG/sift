@@ -1,6 +1,8 @@
 package app.clearsms.data.prefs
 
 import app.clearsms.domain.model.Category
+import app.clearsms.domain.model.CleanupGroup
+import app.clearsms.domain.model.CleanupRetention
 import app.clearsms.domain.model.DelayedSendDelay
 import app.clearsms.domain.model.EnabledSections
 import app.clearsms.domain.model.FinanceTab
@@ -33,6 +35,19 @@ interface SettingsRepository {
     val otpAutoDeletePolicy: Flow<OtpAutoDeletePolicy>
 
     suspend fun setOtpAutoDeletePolicy(value: OtpAutoDeletePolicy)
+
+    /**
+     * Retention per Message-cleanup group. Every group defaults to
+     * [CleanupRetention.KEEP] except OTP, which keeps this class's 2-day
+     * default (and stays stored in `otp_auto_delete_policy` for
+     * compatibility); PERSONAL can never be auto-deleted.
+     */
+    val cleanupRetentions: Flow<Map<CleanupGroup, CleanupRetention>>
+
+    suspend fun setCleanupRetention(
+        group: CleanupGroup,
+        retention: CleanupRetention,
+    )
 
     val otpDisplaySize: Flow<OtpDisplaySize>
 

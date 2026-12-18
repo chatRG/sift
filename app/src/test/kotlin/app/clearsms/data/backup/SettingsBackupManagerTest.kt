@@ -14,6 +14,8 @@ import app.clearsms.data.rules.RuleMatch
 import app.clearsms.data.rules.RuleSources
 import app.clearsms.data.rules.toDefinition
 import app.clearsms.data.rules.toEntity
+import app.clearsms.domain.model.CleanupGroup
+import app.clearsms.domain.model.CleanupRetention
 import app.clearsms.domain.model.DelayedSendDelay
 import app.clearsms.domain.model.EnabledSections
 import app.clearsms.domain.model.FinanceTab
@@ -183,6 +185,7 @@ class SettingsBackupManagerTest {
         repo.setBlockedKeywords(setOf("loan offer", "casino"))
         repo.setBlockedSenders(setOf("JIOPAY", "5551234567"))
         repo.setMutedSenders(setOf("PROMOCO", "5559876543"))
+        repo.setCleanupRetention(CleanupGroup.SPAM, CleanupRetention.DAYS_7)
     }
 
     private suspend fun assertAllNonDefaults(repo: SettingsRepositoryImpl) {
@@ -223,6 +226,7 @@ class SettingsBackupManagerTest {
         assertThat(repo.blockedKeywords.first()).isEqualTo(setOf("loan offer", "casino"))
         assertThat(repo.blockedSenders.first()).isEqualTo(setOf("JIOPAY", "5551234567"))
         assertThat(repo.mutedSenders.first()).isEqualTo(setOf("PROMOCO", "5559876543"))
+        assertThat(repo.cleanupRetentions.first()[CleanupGroup.SPAM]).isEqualTo(CleanupRetention.DAYS_7)
     }
 
     private fun export(

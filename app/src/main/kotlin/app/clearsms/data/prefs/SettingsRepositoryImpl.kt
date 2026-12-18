@@ -9,6 +9,9 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import app.clearsms.domain.model.Category
+import app.clearsms.domain.model.CleanupGroup
+import app.clearsms.domain.model.CleanupPolicy
+import app.clearsms.domain.model.CleanupRetention
 import app.clearsms.domain.model.CurrencyCatalog
 import app.clearsms.domain.model.DelayedSendDelay
 import app.clearsms.domain.model.EnabledSections
@@ -25,9 +28,12 @@ import app.clearsms.domain.model.SwipeAction
 import app.clearsms.domain.model.SwipeDeadZone
 import app.clearsms.domain.model.ThemeMode
 import app.clearsms.domain.model.TimeFormat
+import app.clearsms.domain.model.toCleanupRetention
+import app.clearsms.domain.model.toOtpAutoDeletePolicy
 import app.clearsms.ui.alerts.AlertFilter
 import app.clearsms.ui.conversation.MessageSelectionAction
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 /** Default [SettingsRepository] over a Preferences [DataStore]. */
@@ -49,10 +55,38 @@ class SettingsRepositoryImpl(
     }
 
     override val otpAutoDeletePolicy: Flow<OtpAutoDeletePolicy> =
-        dataStore.data.map { it[KEY_OTP_AUTO_DELETE].toEnum(OtpAutoDeletePolicy.NEVER) }
+        dataStore.data.map { it[KEY_OTP_AUTO_DELETE].toEnum(OtpAutoDeletePolicy.DAYS_2) }
 
     override suspend fun setOtpAutoDeletePolicy(value: OtpAutoDeletePolicy) {
         dataStore.edit { it[KEY_OTP_AUTO_DELETE] = value.name }
+    }
+
+    override val cleanupRetentions: Flow<Map<CleanupGroup, CleanupRetention>> =
+        combine(
+            otpAutoDeletePolicy,
+            dataStore.data.map { it[KEY_CLEANUP_RETENTIONS] },
+        ) { otp, stored ->
+            val values = CleanupPolicy.decode(stored).toMutableMap()
+            // OTP's single source of truth stays otpAutoDeletePolicy; the map
+            // mirrors it so the cleanup UI and policy have one vocabulary.
+            values[CleanupGroup.OTP] = otp.toCleanupRetention()
+            values
+        }
+
+    override suspend fun setCleanupRetention(
+        group: CleanupGroup,
+        retention: CleanupRetention,
+    ) {
+        val clean = CleanupPolicy.sanitize(group, retention)
+        if (group == CleanupGroup.OTP) {
+            setOtpAutoDeletePolicy(clean.toOtpAutoDeletePolicy())
+            return
+        }
+        dataStore.edit { prefs ->
+            val values = CleanupPolicy.decode(prefs[KEY_CLEANUP_RETENTIONS]).toMutableMap()
+            values[group] = clean
+            prefs[KEY_CLEANUP_RETENTIONS] = CleanupPolicy.encode(values)
+        }
     }
 
     override val otpDisplaySize: Flow<OtpDisplaySize> =
@@ -435,6 +469,7 @@ class SettingsRepositoryImpl(
         val KEY_THEME = stringPreferencesKey("theme")
         val KEY_OTP_AUTO_COPY = booleanPreferencesKey("otp_auto_copy")
         val KEY_OTP_AUTO_DELETE = stringPreferencesKey("otp_auto_delete_policy")
+        val KEY_CLEANUP_RETENTIONS = stringPreferencesKey("cleanup_retentions")
         val KEY_OTP_DISPLAY_SIZE = stringPreferencesKey("otp_display_size")
         val KEY_SHOW_TRANSACTION_DETAILS = booleanPreferencesKey("show_transaction_details")
         val KEY_MESSAGE_SORT_ORDER = stringPreferencesKey("message_sort_order")

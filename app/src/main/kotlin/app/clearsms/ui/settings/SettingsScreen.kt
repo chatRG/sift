@@ -2695,6 +2695,7 @@ private fun otpDeleteLabel(policy: OtpAutoDeletePolicy): String =
     when (policy) {
         OtpAutoDeletePolicy.NEVER -> stringResource(R.string.otp_delete_never)
         OtpAutoDeletePolicy.HOURS_24 -> stringResource(R.string.otp_delete_24h)
+        OtpAutoDeletePolicy.DAYS_2 -> stringResource(R.string.otp_delete_2d)
         OtpAutoDeletePolicy.DAYS_3 -> stringResource(R.string.otp_delete_3d)
         OtpAutoDeletePolicy.DAYS_7 -> stringResource(R.string.otp_delete_7d)
         OtpAutoDeletePolicy.MONTH_1 -> stringResource(R.string.otp_delete_1m)

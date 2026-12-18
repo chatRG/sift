@@ -4,6 +4,7 @@ package app.clearsms.domain.model
 enum class OtpAutoDeletePolicy {
     NEVER,
     HOURS_24,
+    DAYS_2,
     DAYS_3,
     DAYS_7,
     MONTH_1,

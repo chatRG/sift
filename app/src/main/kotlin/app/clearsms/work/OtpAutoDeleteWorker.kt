@@ -51,6 +51,7 @@ class OtpAutoDeleteWorker
                 when (policy) {
                     OtpAutoDeletePolicy.NEVER -> null
                     OtpAutoDeletePolicy.HOURS_24 -> nowMs - TimeUnit.HOURS.toMillis(24)
+                    OtpAutoDeletePolicy.DAYS_2 -> nowMs - TimeUnit.DAYS.toMillis(2)
                     OtpAutoDeletePolicy.DAYS_3 -> nowMs - TimeUnit.DAYS.toMillis(3)
                     OtpAutoDeletePolicy.DAYS_7 -> nowMs - TimeUnit.DAYS.toMillis(7)
                     OtpAutoDeletePolicy.MONTH_1 -> nowMs - TimeUnit.DAYS.toMillis(30)

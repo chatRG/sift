@@ -2,6 +2,9 @@ package app.clearsms.testing
 
 import app.clearsms.data.prefs.SettingsRepository
 import app.clearsms.domain.model.Category
+import app.clearsms.domain.model.CleanupGroup
+import app.clearsms.domain.model.CleanupPolicy
+import app.clearsms.domain.model.CleanupRetention
 import app.clearsms.domain.model.DelayedSendDelay
 import app.clearsms.domain.model.EnabledSections
 import app.clearsms.domain.model.FinanceTab
@@ -17,6 +20,8 @@ import app.clearsms.domain.model.SwipeAction
 import app.clearsms.domain.model.SwipeDeadZone
 import app.clearsms.domain.model.ThemeMode
 import app.clearsms.domain.model.TimeFormat
+import app.clearsms.domain.model.toCleanupRetention
+import app.clearsms.domain.model.toOtpAutoDeletePolicy
 import app.clearsms.ui.alerts.AlertFilter
 import app.clearsms.ui.conversation.MessageSelectionAction
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,9 +36,23 @@ open class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setOtpAutoCopy(value: Boolean) = Unit
 
-    override val otpAutoDeletePolicy = MutableStateFlow(OtpAutoDeletePolicy.NEVER)
+    override val otpAutoDeletePolicy = MutableStateFlow(OtpAutoDeletePolicy.DAYS_2)
 
-    override suspend fun setOtpAutoDeletePolicy(value: OtpAutoDeletePolicy) = Unit
+    override suspend fun setOtpAutoDeletePolicy(value: OtpAutoDeletePolicy) {
+        otpAutoDeletePolicy.value = value
+        cleanupRetentions.value = cleanupRetentions.value + (CleanupGroup.OTP to value.toCleanupRetention())
+    }
+
+    override val cleanupRetentions = MutableStateFlow(CleanupPolicy.defaults())
+
+    override suspend fun setCleanupRetention(
+        group: CleanupGroup,
+        retention: CleanupRetention,
+    ) {
+        val clean = CleanupPolicy.sanitize(group, retention)
+        if (group == CleanupGroup.OTP) otpAutoDeletePolicy.value = clean.toOtpAutoDeletePolicy()
+        cleanupRetentions.value = cleanupRetentions.value + (group to clean)
+    }
 
     override val otpDisplaySize = MutableStateFlow(OtpDisplaySize.DEFAULT)
 

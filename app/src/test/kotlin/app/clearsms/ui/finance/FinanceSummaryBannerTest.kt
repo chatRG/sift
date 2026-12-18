@@ -7,6 +7,9 @@ import app.clearsms.data.prefs.SettingsRepository
 import app.clearsms.data.repository.FinanceRepository
 import app.clearsms.domain.model.AccountType
 import app.clearsms.domain.model.Category
+import app.clearsms.domain.model.CleanupGroup
+import app.clearsms.domain.model.CleanupPolicy
+import app.clearsms.domain.model.CleanupRetention
 import app.clearsms.domain.model.DelayedSendDelay
 import app.clearsms.domain.model.EnabledSections
 import app.clearsms.domain.model.FinanceTab
@@ -273,9 +276,16 @@ private class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setOtpAutoCopy(value: Boolean) = Unit
 
-    override val otpAutoDeletePolicy = MutableStateFlow(OtpAutoDeletePolicy.NEVER)
+    override val otpAutoDeletePolicy = MutableStateFlow(OtpAutoDeletePolicy.DAYS_2)
 
     override suspend fun setOtpAutoDeletePolicy(value: OtpAutoDeletePolicy) = Unit
+
+    override val cleanupRetentions = MutableStateFlow(CleanupPolicy.defaults())
+
+    override suspend fun setCleanupRetention(
+        group: CleanupGroup,
+        retention: CleanupRetention,
+    ) = Unit
 
     override val otpDisplaySize = MutableStateFlow(OtpDisplaySize.DEFAULT)
 
