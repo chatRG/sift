@@ -93,21 +93,23 @@ $TAP "Spam" --exact --scroll-y "Important" || true
 sleep 3
 shot spam
 
-# Finance dashboard, built from the bank SMS above. Balances are masked by
-# default; show them first so the dashboard reads as a dashboard.
-$TAP "Finance" --exact || true
-sleep 3
-$TAP "Show balances" || true
+# Tap the selected Spam pill again to clear it: back to All messages.
+$TAP "Spam" --exact --scroll-y "Important" || true
 sleep 2
-shot finance
 
-# A conversation: the HDFC thread opened from the inbox.
-$TAP "Inbox" --exact || true
-sleep 2
-$TAP "HDFC" || $TAP "48,320" || adb shell input tap 540 560
+# A conversation: the HDFC thread, below the fold in the All list.
+$TAP "HDFC" --scroll-down || $TAP "HDFC" || adb shell input tap 540 560
 sleep 3
 shot conversation
 adb shell input keyevent KEYCODE_BACK
+sleep 2
+
+# Finance dashboard, built from the bank SMS above. Balances stay masked:
+# the privacy gate reveals them only after a device screen lock, and the
+# emulator has none set - tapping "Show balances" just opens that dialog.
+$TAP "Finance" --exact || true
+sleep 3
+shot finance
 
 echo "== done =="
 ls -lh "$OUT"

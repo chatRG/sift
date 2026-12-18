@@ -2,9 +2,12 @@
 """Find a UI element by text/content description, then tap or long-press it.
 
 Usage: ui_tap.py <label> [--exact] [--long] [--scroll-y <reference label>]
+                 [--scroll-down]
 
 --scroll-y scrolls the horizontal row containing <reference label> leftwards
 until <label> appears (the inbox pill row puts Spam off-screen), then acts.
+--scroll-down drags the screen upwards (a list scrolling down) until <label>
+appears, for rows below the fold.
 Exits non-zero when nothing matches, so a capture script can fall back.
 """
 
@@ -87,6 +90,18 @@ def main() -> int:
                 node = find(root, needle, exact)
                 if node is not None:
                     break
+
+    if node is None and "--scroll-down" in sys.argv:
+        for _ in range(6):
+            subprocess.run(
+                ["adb", "shell", "input", "swipe", "540", "1500", "540", "700", "300"],
+                check=True,
+            )
+            time.sleep(0.7)
+            root = dump()
+            node = find(root, needle, exact)
+            if node is not None:
+                break
 
     if node is None:
         print(f"not found: {needle!r}", file=sys.stderr)
