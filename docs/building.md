@@ -1,9 +1,11 @@
 # Building Sift
 
-Requirements: JDK 17+ and the Android SDK (compileSdk 37, so platform 37). The
-Android Gradle plugin (9.x, with its built-in Kotlin support) also needs SDK
-build-tools 36.0.0 or newer; Gradle installs it on first build if the SDK
-manager's licences are accepted.
+Requirements: JDK 17+ and the Android SDK with platform 37.1 (`compileSdk`
+37.1, API 37.1; `minSdk` 26, Android 8.0). The build uses Gradle 9.9.4 from
+the wrapper, AGP 9.5.3 with its built-in Kotlin support, Kotlin 2.5.0 and
+Compose BOM 2026.12.00. The Android Gradle plugin also needs SDK build-tools
+36.0.0 or newer; Gradle installs it on first build if the SDK manager's
+licences are accepted.
 
 ```bash
 # from your clone of this repository
@@ -27,6 +29,16 @@ artifact to verify). Without signing environment variables (see
 shrunk with R8 and resource shrinking but **not obfuscated**
 (`-dontobfuscate` in `app/proguard-rules.pro`), keeping the shipped APK
 auditable and the build reproducible.
+
+Message cleanup's optional on-device AI suggestions use
+`com.google.mlkit:genai-prompt:1.0.0`, resolved from Google's Maven repository
+like any other dependency. The build needs no Google Play Services SDK and
+works offline once dependencies are cached; at runtime the feature is offered
+only on devices with AICore, and the app is fully functional without it. The
+library's transitive AARs declare the `INTERNET` permission, which
+`app/src/debug/AndroidManifest.xml` and `app/src/release/AndroidManifest.xml`
+remove with `tools:node="remove"` - keep those overlays so merged manifests
+stay offline.
 
 > Follow-up: Gradle dependency verification / lockfiles are not yet
 > configured; CI validates the Gradle wrapper checksum but does not yet pin

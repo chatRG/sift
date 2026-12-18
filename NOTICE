@@ -75,7 +75,8 @@ Haze
 
    Copyright 2024 Christopher Banes and the Haze project contributors.
    Licensed under the Apache License, Version 2.0 (the same licence as this
-   app). Used for the floating dock's frosted-glass blur.
+   app). Used for the floating dock's frosted-glass blur
+   (`dev.chrisbanes.haze` / `haze-blur`).
 
 --------------------------------------------------------------------------
 
@@ -88,6 +89,29 @@ Allo typeface
    licence text ships with the app at assets/allo-OFL.txt. The four static
    cuts bundled in res/font are unmodified release files from
    https://github.com/joshpuckett/allo (v1.0.3).
+
+--------------------------------------------------------------------------
+
+Proprietary components
+
+Sift's own source code remains under the Apache License, Version 2.0. The
+optional on-device AI suggestions are the single deliberate proprietary
+component:
+
+Google ML Kit GenAI (`com.google.mlkit:genai-prompt:1.0.0`)
+
+   Copyright Google LLC.
+   Proprietary; licensed under the Google ML Kit Terms of Service:
+   https://developers.google.com/ml-kit/terms
+
+   Used only for optional, advisory Message cleanup suggestions. On supported
+   devices it runs Gemini Nano on-device through Android's AICore. The
+   dependency's transitive Google Play Services libraries (including
+   datatransport, tasks and basement) are also proprietary Google components
+   governed by their own terms; their declared `INTERNET` permission is
+   removed from Sift's merged debug and release manifests, and the feature
+   makes no network calls. On devices without AICore the AI feature is
+   unavailable and the rest of the app runs normally.
 
 --------------------------------------------------------------------------
 

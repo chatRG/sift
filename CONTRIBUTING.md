@@ -263,8 +263,17 @@ coverage audits reflect exactly what the app would do.
 - Kotlin official style, enforced by ktlint (`./gradlew ktlintCheck`, auto-fix with
   `./gradlew ktlintFormat`).
 - All checks must pass: `./gradlew ktlintCheck lintDebug testDebugUnitTest`.
-- Keep the app fully offline - PRs adding network calls, analytics, or proprietary
-  dependencies will not be accepted.
+- Keep the app fully offline - PRs adding network calls, analytics, or new
+  proprietary dependencies will not be accepted. Google ML Kit GenAI
+  (`com.google.mlkit:genai-prompt`) is the single deliberate proprietary
+  exception: it is optional, runs only on-device Gemini Nano suggestions, and
+  its transitive `INTERNET` permission is removed by the debug and release
+  manifest overlays. All other dependencies must remain open source, and no PR
+  may add the `INTERNET` permission or any network call.
+- Message cleanup must stay preview-first and transparent: every deletion is
+  reviewed in a real message list and confirmed, auto rules respect pinned
+  threads, drafts, attachments, live reminders and "Always keep this sender",
+  and cleanup never touches transactions, reminders or finance facts.
 
 ## License
 

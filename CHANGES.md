@@ -13,12 +13,48 @@ not a complete commit log; see the repository history for that.
   bottom navigation is a floating frosted-glass dock (Haze) over the content;
   tab lists, the compose FAB and snackbars reserve its clearance. Wallpaper
   dynamic color is opt-in rather than on by default.
-- **Build.** `compileSdk` is 37 and `minSdk` is 24 (Android 7.0), raised to
-  match the current AndroidX and Compose releases; building needs SDK
-  platform 37.
+- **OTP auto-delete default.** The existing OTP auto-delete setting now
+  defaults to 2 days (previously off); the other cleanup groups keep messages
+  forever by default.
+- **Build.** `compileSdk` is 37.1 (API 37.1) and `minSdk` is 26 (Android 8.0),
+  raised for the latest Compose, Coil, Haze and ML Kit GenAI AAR metadata;
+  building needs SDK platform 37.1. The Gradle wrapper is 9.9.4, with AGP
+  9.5.3, Kotlin 2.5.0, KSP 2.3.16 and Hilt 2.61.
+- **Dependencies.** Compose BOM 2026.12.00 (Compose 1.13, latest Material3),
+  Activity 1.13.0, Navigation 2.10.2, Lifecycle 2.11.1, core-ktx 1.20.0,
+  Paging 3.5.3, Biometric 1.4.0, Coil 3.7.0, Haze 2.3.0 (blur moved to the
+  `haze-blur` artifact; the floating dock uses `hazeBlur` with
+  `HazeInput.Sources`) and ktlint Gradle plugin 15.0.1. Room, Work, DataStore,
+  Coroutines, serialization, Material, desugar and test libraries were
+  already current. Hilt's annotation processor classpath forces
+  `kotlin-metadata-jvm` 2.5.0 so it can read Kotlin 2.5 metadata.
 
 ## Added
 
+- **Message cleanup.** A preview-first cleanup centre under *Settings →
+  Messages* with six groups: OTP codes, Spam, Promotional, Business, Bank &
+  bills (messages linked to a transaction or reminder) and Personal numbers &
+  contacts. OTP codes auto-delete after 2 days by default; every other group
+  is Keep forever until the user opts it into auto-delete (7/30/90/180/365
+  days), except Personal, which has no auto-delete option. Manual deletions
+  and the daily `CleanupWorker` (which folds in the OTP worker) always go
+  through a real message-list review, a "Move N messages to Recycle bin"
+  confirm sheet, an undo snackbar and a device-local cleanup history (last 50
+  runs). Auto rules skip pinned threads, threads with drafts, messages with
+  attachments, messages with a live reminder and senders marked "Always keep
+  this sender". Deleted messages go to the 30-day recycle bin, or are
+  permanently deleted with a warning when the bin is off. Cleanup never
+  touches transactions, reminders or finance facts; `rawSmsId` links survive.
+- **Optional on-device AI suggestions.** Gemini Nano through Google ML Kit
+  GenAI (`com.google.mlkit:genai-prompt:1.0.0`, proprietary, Google ML Kit
+  Terms of Service) can suggest likely junk, looks fine or unsure with a
+  reason in the Promotional and Business review lists and pre-select messages
+  for the user. It is advisory only: it never applies deletions, runs no
+  background jobs, and is not offered for OTP, Bank & bills or Personal. It
+  works only on supported devices with AICore, and the app is fully functional
+  without it. The dependency's transitive libraries declare the `INTERNET`
+  permission; the debug and release manifest overlays remove it, so no app or
+  library code can make network calls and no data leaves the device.
 - **Spam filter.** A dedicated Spam folder, a "Report spam" / "Not spam"
   action, automatic quarantine (spam leaves the All view and never notifies),
   and an "Empty spam" action. Reporting is a reversible sender rule, not a

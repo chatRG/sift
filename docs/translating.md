@@ -16,11 +16,11 @@ editor can create the files in your fork directly.
 
 **A complete, real example to copy from:**
 [`app/src/main/res/values-hi/`](../app/src/main/res/values-hi/) is the Hindi
-translation - every one of the 765 items, in the same two-file layout as the
-English. You may copy that directory as your starting template instead of the
-English one: the file layout, escaping, plural blocks and placeholder handling
-are already in the shape the build expects, and the English text is one
-`name=` lookup away. The examples below are taken from it.
+translation - every item, in the same two-file layout as the English. You may
+copy that directory as your starting template instead of the English one: the
+file layout, escaping, plural blocks and placeholder handling are already in
+the shape the build expects, and the English text is one `name=` lookup away.
+The examples below are taken from it.
 
 ## 1. Create the directory
 
@@ -40,7 +40,7 @@ The repository also carries Hindi in Latin script - Hinglish, the way Indians
 text: English UI nouns on Hindi grammar, not a respelling of `values-hi`. A
 script variant has no two-letter code, so its directory uses the BCP 47
 `b+<language>+<Script>` form, `values-b+hi+Latn` for the `hi-Latn` tag; the
-`b+` qualifier needs Android 7.0 (API 24), Sift's minimum, so it always
+`b+` qualifier needs Android 8.0 (API 26), Sift's minimum, so it always
 applies. The style rules for that register (which words stay English, fixed
 spellings, polite *aap* register) are summarised at the top of its
 `strings.xml`.
@@ -191,7 +191,7 @@ language either way:
   so adding your directory is enough - nothing to register by hand.
 - **Device language**: *Settings → System → Languages & input → Languages*
   and move your language to the top. This works on every Android version
-  Sift supports (7.0+).
+  Sift supports (8.0+).
 
 Open every screen you translated - long words can overflow buttons and
 notification titles that were sized for English. Run the full check before
