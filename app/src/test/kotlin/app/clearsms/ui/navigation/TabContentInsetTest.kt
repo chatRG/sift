@@ -26,8 +26,8 @@ class TabContentInsetTest {
     @Test
     fun `the dock floats above the navigation bar and blurs the content behind it`() {
         assertThat(dock).contains("navigationBarsPadding()")
-        assertThat(dock).contains("hazeEffect(")
-        assertThat(dock).contains("blurRadius = 30.dp")
+        assertThat(dock).contains("hazeBlur(")
+        assertThat(dock).contains("blurRadius(30.dp)")
         // The shell captures the routed content and hands it to the dock.
         assertThat(shell).contains("rememberHazeState()")
         assertThat(shell).contains(".hazeSource(hazeState)")
