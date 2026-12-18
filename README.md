@@ -15,6 +15,14 @@ All of it runs on the device.
 - A Spam folder that keeps bulk marketing out of the inbox: one-tap Report spam and Not spam, and a confirmed Empty spam. Nothing is deleted automatically.
 - Blocked senders and keywords, a 30-day recycle bin, local backup and restore.
 
+## Screenshots
+
+Captured from the debug build on an Android 15 emulator, with a synthetic SMS corpus (no real messages):
+
+| Inbox | Spam | Finance | Conversation |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/inbox.png" width="190" alt="Sift inbox: OTP banner, category tabs and sorted messages"> | <img src="docs/screenshots/spam.png" width="190" alt="Sift Spam folder with Empty spam"> | <img src="docs/screenshots/finance.png" width="190" alt="Sift Finance dashboard with masked balances"> | <img src="docs/screenshots/conversation.png" width="190" alt="HDFC Bank conversation with a parsed debit alert"> |
+
 ## Privacy
 
 Sift is fully offline: the app does not request the `INTERNET` permission and ships no HTTP client. No telemetry, no analytics, no crash reporting, no Play Services. Parsing, categorisation and search happen on the device, and backups are local files you choose the location of. The single network operation in the app is the one MMS cannot avoid — retrieving a picture message is a transaction the Android system's own MMS service performs with your carrier, over the carrier network, with no third party involved.

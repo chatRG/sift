@@ -31,3 +31,8 @@ auditable and the build reproducible.
 > Follow-up: Gradle dependency verification / lockfiles are not yet
 > configured; CI validates the Gradle wrapper checksum but does not yet pin
 > dependency hashes.
+
+The images in the README are captured from the debug build on an emulator by
+the `Screenshots` workflow (`workflow_dispatch` → artifact `screenshots`);
+`scripts/capture-screenshots.sh` drives the app with `adb` and
+`scripts/ui_tap.py` and injects synthetic SMS through the emulator console.
