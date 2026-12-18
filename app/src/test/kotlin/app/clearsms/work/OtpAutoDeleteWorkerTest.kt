@@ -105,4 +105,18 @@ class OtpAutoDeleteWorkerTest {
             assertThat(cutoff).isAtLeast(before - TimeUnit.DAYS.toMillis(90))
             assertThat(cutoff).isAtMost(after - TimeUnit.DAYS.toMillis(90))
         }
+
+    @Test
+    fun `default policy cuts off two days back`() =
+        runBlocking {
+            assertThat(fakeSettings.otpAutoDeletePolicy.value).isEqualTo(OtpAutoDeletePolicy.DAYS_2)
+
+            val before = System.currentTimeMillis()
+            buildWorker().doWork()
+            val after = System.currentTimeMillis()
+
+            val cutoff = requestedCutoffs.single()
+            assertThat(cutoff).isAtLeast(before - TimeUnit.DAYS.toMillis(2))
+            assertThat(cutoff).isAtMost(after - TimeUnit.DAYS.toMillis(2))
+        }
 }

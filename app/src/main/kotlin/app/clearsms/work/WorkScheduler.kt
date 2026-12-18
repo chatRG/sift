@@ -10,6 +10,8 @@ import java.util.concurrent.TimeUnit
  * Enqueues the always-on periodic background jobs as unique work, keeping any
  * schedule that already exists.
  *
+ * Message cleanup replaced the legacy OTP-only auto-delete worker, so its
+ * unique work is cancelled here to prevent two cleanup schedules running.
  * The automatic backup is deliberately NOT here: its schedule is derived from
  * the user's backup frequency, whose only writer is
  * [BackupWorker.applyFrequency]. Enqueuing it unconditionally re-created a
@@ -19,10 +21,11 @@ import java.util.concurrent.TimeUnit
 object WorkScheduler {
     fun scheduleAll(context: Context) {
         val workManager = WorkManager.getInstance(context)
+        workManager.cancelUniqueWork(OtpAutoDeleteWorker.WORK_NAME)
         workManager.enqueueUniquePeriodicWork(
-            OtpAutoDeleteWorker.WORK_NAME,
-            ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<OtpAutoDeleteWorker>(6, TimeUnit.HOURS).build(),
+            CleanupWorker.WORK_NAME,
+            ExistingPeriodicWorkPolicy.UPDATE,
+            PeriodicWorkRequestBuilder<CleanupWorker>(6, TimeUnit.HOURS).build(),
         )
     }
 }

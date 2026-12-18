@@ -22,6 +22,8 @@ import app.clearsms.data.db.TransactionDao
 import app.clearsms.data.prefs.DeviceCurrency
 import app.clearsms.data.prefs.SettingsRepository
 import app.clearsms.data.prefs.SettingsRepositoryImpl
+import app.clearsms.data.repository.CleanupRepository
+import app.clearsms.data.repository.CleanupRepositoryImpl
 import app.clearsms.data.repository.FinanceRepository
 import app.clearsms.data.repository.FinanceRepositoryImpl
 import app.clearsms.data.repository.MessageRepository
@@ -317,6 +319,10 @@ object DataModule {
     @Provides
     @Singleton
     fun provideMessageRepository(impl: MessageRepositoryImpl): MessageRepository = impl
+
+    @Provides
+    @Singleton
+    fun provideCleanupRepository(impl: CleanupRepositoryImpl): CleanupRepository = impl
 
     @Provides
     @Singleton

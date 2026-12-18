@@ -426,6 +426,149 @@ interface MessageDao {
         cutoffMs: Long,
     ): List<Long>
 
+    // region message cleanup
+
+    /** Live incoming messages aggregated per cleanup group. */
+    @Query(
+        """
+        SELECT ${CleanupGroupSql.EXPRESSION} AS cleanupGroup,
+               COUNT(*) AS messageCount,
+               COALESCE(SUM(LENGTH(CAST(m.body AS BLOB))), 0) AS bodyBytes,
+               MIN(m.timestamp) AS oldestTimestamp
+        FROM messages m
+        WHERE m.deletedAt IS NULL AND m.isOutgoing = 0
+        GROUP BY ${CleanupGroupSql.EXPRESSION}
+        """,
+    )
+    suspend fun cleanupGroupSummaries(): List<CleanupGroupSummaryRow>
+
+    /** Count and bytes of [group]'s live incoming messages older than [cutoffMs]. */
+    @Query(
+        """
+        SELECT COUNT(*) AS messageCount,
+               COALESCE(SUM(LENGTH(CAST(m.body AS BLOB))), 0) AS bodyBytes
+        FROM messages m
+        WHERE m.deletedAt IS NULL
+          AND m.isOutgoing = 0
+          AND m.timestamp < :cutoffMs
+          AND (${CleanupGroupSql.EXPRESSION}) = :group
+        """,
+    )
+    suspend fun cleanupStats(
+        group: String,
+        cutoffMs: Long,
+    ): CleanupStatsRow
+
+    /**
+     * Paged review list for [group] older than [cutoffMs], newest first, with
+     * every guard fact the UI renders as a badge computed in the same query.
+     */
+    @Query(
+        """
+        SELECT m.*,
+               ${CleanupGroupSql.EXPRESSION} AS cleanupGroup,
+               EXISTS (SELECT 1 FROM transactions t WHERE t.rawSmsId = m.id) AS hasTransaction,
+               EXISTS (SELECT 1 FROM reminders r WHERE r.rawSmsId = m.id) AS hasReminder,
+               EXISTS (SELECT 1 FROM reminders r WHERE r.rawSmsId = m.id AND r.dismissedAt IS NULL) AS hasLiveReminder,
+               EXISTS (SELECT 1 FROM thread_pins p WHERE p.normalizedSender = m.normalizedSender) AS pinned,
+               EXISTS (SELECT 1 FROM drafts d WHERE d.threadId = m.threadId) AS hasDraft,
+               (COALESCE(m.attachmentKinds, '') != '') AS hasAttachment
+        FROM messages m
+        WHERE m.deletedAt IS NULL
+          AND m.isOutgoing = 0
+          AND m.timestamp < :cutoffMs
+          AND (${CleanupGroupSql.EXPRESSION}) = :group
+        ORDER BY m.timestamp DESC, m.id DESC
+        """,
+    )
+    fun pagingCleanupMessages(
+        group: String,
+        cutoffMs: Long,
+    ): PagingSource<Int, CleanupMessageRow>
+
+    /**
+     * Selectable ids in [group] older than [cutoffMs] for manual "select
+     * all": messages owning a live (undismissed) reminder stay locked.
+     */
+    @Query(
+        """
+        SELECT m.id FROM messages m
+        WHERE m.deletedAt IS NULL
+          AND m.isOutgoing = 0
+          AND m.timestamp < :cutoffMs
+          AND (${CleanupGroupSql.EXPRESSION}) = :group
+          AND NOT EXISTS (SELECT 1 FROM reminders r WHERE r.rawSmsId = m.id AND r.dismissedAt IS NULL)
+        ORDER BY m.timestamp DESC, m.id DESC
+        """,
+    )
+    suspend fun cleanupMessageIds(
+        group: String,
+        cutoffMs: Long,
+    ): List<Long>
+
+    /**
+     * Rows an automatic rule may remove after the database guards: not
+     * pinned, no draft, no attachment, no live reminder. The keep-sender
+     * list is applied by the repository over the returned sender keys.
+     */
+    @Query(
+        """
+        SELECT m.id AS id, m.normalizedSender AS normalizedSender FROM messages m
+        WHERE m.deletedAt IS NULL
+          AND m.isOutgoing = 0
+          AND m.timestamp < :cutoffMs
+          AND (${CleanupGroupSql.EXPRESSION}) = :group
+          AND m.normalizedSender NOT IN (SELECT normalizedSender FROM thread_pins)
+          AND m.threadId NOT IN (SELECT threadId FROM drafts)
+          AND COALESCE(m.attachmentKinds, '') = ''
+          AND NOT EXISTS (SELECT 1 FROM reminders r WHERE r.rawSmsId = m.id AND r.dismissedAt IS NULL)
+        ORDER BY m.timestamp ASC, m.id ASC
+        """,
+    )
+    suspend fun cleanupAutoCandidateRows(
+        group: String,
+        cutoffMs: Long,
+    ): List<CleanupAutoCandidateRow>
+
+    /** Count and bytes of an explicit id selection. */
+    @Query(
+        """
+        SELECT COUNT(*) AS messageCount,
+               COALESCE(SUM(LENGTH(CAST(m.body AS BLOB))), 0) AS bodyBytes
+        FROM messages m
+        WHERE m.id IN (:ids)
+        """,
+    )
+    suspend fun cleanupStatsForIds(ids: List<Long>): CleanupStatsRow
+
+    /** Transactions still linked to [ids] after a cleanup. */
+    @Query("SELECT COUNT(*) FROM transactions WHERE rawSmsId IN (:ids)")
+    suspend fun countTransactionsForMessages(ids: List<Long>): Int
+
+    /** Reminders still linked to [ids] after a cleanup. */
+    @Query("SELECT COUNT(*) FROM reminders WHERE rawSmsId IN (:ids)")
+    suspend fun countRemindersForMessages(ids: List<Long>): Int
+
+    /** Up to [limit] newer incoming messages of [group] older than [cutoffMs] (AI suggestions). */
+    @Query(
+        """
+        SELECT m.* FROM messages m
+        WHERE m.deletedAt IS NULL
+          AND m.isOutgoing = 0
+          AND m.timestamp < :cutoffMs
+          AND (${CleanupGroupSql.EXPRESSION}) = :group
+        ORDER BY m.timestamp DESC, m.id DESC
+        LIMIT :limit
+        """,
+    )
+    suspend fun cleanupAiCandidates(
+        group: String,
+        cutoffMs: Long,
+        limit: Int,
+    ): List<MessageEntity>
+
+    // endregion
+
     @Query("SELECT * FROM messages WHERE id = :id")
     suspend fun getById(id: Long): MessageEntity?
 

@@ -20,6 +20,12 @@ class OtpAutoDeleteCutoffTest {
     }
 
     @Test
+    fun `2 day policy cuts off two days back`() {
+        assertThat(OtpAutoDeleteWorker.cutoffFor(OtpAutoDeletePolicy.DAYS_2, now))
+            .isEqualTo(now - TimeUnit.DAYS.toMillis(2))
+    }
+
+    @Test
     fun `3 day policy cuts off three days back`() {
         assertThat(OtpAutoDeleteWorker.cutoffFor(OtpAutoDeletePolicy.DAYS_3, now))
             .isEqualTo(now - TimeUnit.DAYS.toMillis(3))
