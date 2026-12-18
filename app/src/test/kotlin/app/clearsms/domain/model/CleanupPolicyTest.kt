@@ -16,13 +16,14 @@ class CleanupPolicyTest {
         assertThat(defaults[CleanupGroup.BANK_BILLS]).isEqualTo(CleanupRetention.KEEP)
         assertThat(defaults[CleanupGroup.PERSONAL]).isEqualTo(CleanupRetention.KEEP)
         assertThat(defaults.keys).containsExactlyElementsIn(CleanupGroup.entries)
-        assertThat(CleanupPolicy.AUTO_GROUPS).containsExactly(
-            CleanupGroup.OTP,
-            CleanupGroup.SPAM,
-            CleanupGroup.PROMOTIONAL,
-            CleanupGroup.BUSINESS,
-            CleanupGroup.BANK_BILLS,
-        ).inOrder()
+        assertThat(CleanupPolicy.AUTO_GROUPS)
+            .containsExactly(
+                CleanupGroup.OTP,
+                CleanupGroup.SPAM,
+                CleanupGroup.PROMOTIONAL,
+                CleanupGroup.BUSINESS,
+                CleanupGroup.BANK_BILLS,
+            ).inOrder()
     }
 
     @Test

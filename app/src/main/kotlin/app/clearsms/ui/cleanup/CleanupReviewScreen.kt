@@ -128,8 +128,9 @@ fun CleanupReviewScreen(
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
             item(key = "summary") {
+                val hours = state.hours
                 val summaryText =
-                    if (state.hours == null) {
+                    if (hours == null) {
                         pluralStringResource(
                             R.plurals.cleanup_review_summary_all,
                             state.totalCount,
@@ -142,7 +143,7 @@ fun CleanupReviewScreen(
                             state.totalCount,
                             state.totalCount,
                             formatBytes(state.totalBytes),
-                            durationLabel(state.hours),
+                            durationLabel(hours),
                         )
                     }
                 Text(
@@ -212,7 +213,11 @@ fun CleanupReviewScreen(
                         onToggle = {
                             viewModel.toggle(
                                 messageId = row.message.id,
-                                byteSize = row.message.body.toByteArray(Charsets.UTF_8).size.toLong(),
+                                byteSize =
+                                    row.message.body
+                                        .toByteArray(Charsets.UTF_8)
+                                        .size
+                                        .toLong(),
                                 locked = row.hasLiveReminder,
                             )
                         },
@@ -386,8 +391,13 @@ private fun CleanupMessageItem(
                     }
                 }
 
-                CleanupAiVerdict.KEEP -> stringResource(R.string.cleanup_ai_badge_keep)
-                CleanupAiVerdict.UNSURE -> stringResource(R.string.cleanup_ai_badge_unsure)
+                CleanupAiVerdict.KEEP -> {
+                    stringResource(R.string.cleanup_ai_badge_keep)
+                }
+
+                CleanupAiVerdict.UNSURE -> {
+                    stringResource(R.string.cleanup_ai_badge_unsure)
+                }
             }
     }
     if (row.hasTransaction) badgeTexts += stringResource(R.string.cleanup_badge_finance)

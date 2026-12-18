@@ -118,7 +118,10 @@ class MessageCleanupViewModel
             refreshTrigger.value = refreshTrigger.value + 1
         }
 
-        fun setRetention(group: CleanupGroup, retention: CleanupRetention) {
+        fun setRetention(
+            group: CleanupGroup,
+            retention: CleanupRetention,
+        ) {
             val clean = CleanupPolicy.sanitize(group, retention)
             viewModelScope.launch(ioDispatcher) {
                 settingsRepository.setCleanupRetention(group, clean)
@@ -138,7 +141,10 @@ class MessageCleanupViewModel
          * newer call cancels the previous query; KEEP needs no query because
          * nothing would be deleted.
          */
-        fun previewRule(group: CleanupGroup, retention: CleanupRetention) {
+        fun previewRule(
+            group: CleanupGroup,
+            retention: CleanupRetention,
+        ) {
             previewJob?.cancel()
             if (retention.isKeep) {
                 _uiState.update {

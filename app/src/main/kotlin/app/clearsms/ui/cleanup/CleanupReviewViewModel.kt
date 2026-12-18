@@ -532,8 +532,7 @@ class CleanupReviewViewModel
             }
         }
 
-        private fun isAiGroup(group: CleanupGroup): Boolean =
-            group == CleanupGroup.PROMOTIONAL || group == CleanupGroup.BUSINESS
+        private fun isAiGroup(group: CleanupGroup): Boolean = group == CleanupGroup.PROMOTIONAL || group == CleanupGroup.BUSINESS
 
         private fun buildAgeOptions(ruleHours: Long?): List<Long?> {
             val values = listOfNotNull(ruleHours, 24L * 7, 24L * 30, 24L * 90, 24L * 365).distinct().sorted()

@@ -135,8 +135,11 @@ class MessageCleanupViewModelTest {
             advanceUntilIdle()
             assertThat(settings.otpAutoDeletePolicy.value).isEqualTo(OtpAutoDeletePolicy.DAYS_3)
             assertThat(viewModel.uiState.value.retentions[CleanupGroup.OTP]).isEqualTo(CleanupRetention.DAYS_3)
-            assertThat(viewModel.uiState.value.groups.first { it.group == CleanupGroup.OTP }.retention)
-                .isEqualTo(CleanupRetention.DAYS_3)
+            assertThat(
+                viewModel.uiState.value.groups
+                    .first { it.group == CleanupGroup.OTP }
+                    .retention,
+            ).isEqualTo(CleanupRetention.DAYS_3)
         }
 
     @Test
@@ -204,13 +207,19 @@ class MessageCleanupViewModelTest {
                 }
             val viewModel = viewModel(repository = repository)
             advanceUntilIdle()
-            assertThat(viewModel.uiState.value.groups.first { it.group == CleanupGroup.OTP }.messageCount).isEqualTo(4)
+            assertThat(
+                viewModel.uiState.value.groups
+                    .first { it.group == CleanupGroup.OTP }
+                    .messageCount,
+            ).isEqualTo(4)
 
             repository.summaries = listOf(summary(CleanupGroup.OTP, count = 1, bytes = 100L))
             viewModel.refresh()
             advanceUntilIdle()
 
-            val otp = viewModel.uiState.value.groups.first { it.group == CleanupGroup.OTP }
+            val otp =
+                viewModel.uiState.value.groups
+                    .first { it.group == CleanupGroup.OTP }
             assertThat(otp.messageCount).isEqualTo(1)
             assertThat(otp.bodyBytes).isEqualTo(100L)
         }

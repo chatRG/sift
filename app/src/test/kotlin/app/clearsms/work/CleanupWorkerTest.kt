@@ -100,8 +100,7 @@ class CleanupWorkerTest {
                         appContext: Context,
                         workerClassName: String,
                         workerParameters: WorkerParameters,
-                    ): ListenableWorker =
-                        CleanupWorker(appContext, workerParameters, cleanupRepository, settings, localStore)
+                    ): ListenableWorker = CleanupWorker(appContext, workerParameters, cleanupRepository, settings, localStore)
                 },
             ).build()
 

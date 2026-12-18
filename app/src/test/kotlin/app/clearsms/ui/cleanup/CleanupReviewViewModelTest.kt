@@ -310,7 +310,7 @@ class CleanupReviewViewModelTest {
             store.addKeepSender("KEEPME")
             val repository =
                 FakeCleanupRepository().apply {
-                    candidatesProvider = { _, _, _ -> messages }
+                    candidatesProvider = { _, _, _ -> messages.map { it.message } }
                 }
             val ai =
                 FakeCleanupAiAssistant(status = CleanupAiStatus.AVAILABLE).apply {
@@ -353,7 +353,7 @@ class CleanupReviewViewModelTest {
         runTest(dispatcher) {
             val repository =
                 FakeCleanupRepository().apply {
-                    candidatesProvider = { _, _, _ -> listOf(row(1L)) }
+                    candidatesProvider = { _, _, _ -> listOf(row(1L).message) }
                 }
             val ai = FakeCleanupAiAssistant(status = CleanupAiStatus.AVAILABLE)
 
@@ -380,7 +380,7 @@ class CleanupReviewViewModelTest {
     fun `an AI failure after a batch keeps earlier suggestions and sets the error flag`() =
         runTest(dispatcher) {
             val messages = (1L..11L).map { row(it) }
-            val repository = FakeCleanupRepository().apply { candidatesProvider = { _, _, _ -> messages } }
+            val repository = FakeCleanupRepository().apply { candidatesProvider = { _, _, _ -> messages.map { it.message } } }
             var call = 0
             val ai =
                 FakeCleanupAiAssistant(status = CleanupAiStatus.AVAILABLE).apply {

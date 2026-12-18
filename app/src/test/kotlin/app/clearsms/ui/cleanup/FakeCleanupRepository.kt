@@ -73,7 +73,15 @@ internal class FakeCleanupRepository : CleanupRepository {
                 .flatten()
                 .distinctBy { it.message.id }
                 .filter { it.message.id in ids }
-        return CleanupStatsRow(rows.size, rows.sumOf { it.message.body.toByteArray(Charsets.UTF_8).size.toLong() })
+        return CleanupStatsRow(
+            rows.size,
+            rows.sumOf {
+                it.message.body
+                    .toByteArray(Charsets.UTF_8)
+                    .size
+                    .toLong()
+            },
+        )
     }
 
     override suspend fun factCounts(ids: List<Long>): CleanupFactCounts {

@@ -118,7 +118,11 @@ object CleanupAiPrompt {
         val seen = mutableSetOf<Long>()
         val result = ArrayList<CleanupAiSuggestion>(raw.size)
         for (item in raw) {
-            val id = item.id.primitiveText()?.trim()?.toLongOrNull() ?: continue
+            val id =
+                item.id
+                    .primitiveText()
+                    ?.trim()
+                    ?.toLongOrNull() ?: continue
             if (id !in validIds) continue
             val verdict = verdictOf(item.verdict.primitiveText()) ?: continue
             if (!seen.add(id)) continue
@@ -143,7 +147,12 @@ object CleanupAiPrompt {
     private fun cleanReason(raw: String?): String? {
         if (raw == null) return null
         val controlFree = raw.map { if (it.isISOControl()) ' ' else it }.joinToString("")
-        val cleaned = controlFree.replace(whitespace, " ").trim().take(MAX_REASON_CHARS).trim()
+        val cleaned =
+            controlFree
+                .replace(whitespace, " ")
+                .trim()
+                .take(MAX_REASON_CHARS)
+                .trim()
         return cleaned.ifEmpty { null }
     }
 

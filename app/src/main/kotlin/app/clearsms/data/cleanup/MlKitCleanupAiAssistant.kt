@@ -57,7 +57,12 @@ class MlKitCleanupAiAssistant
                     maxOutputTokens = MAX_OUTPUT_TOKENS
                     topK = 1
                 }
-            val text = model.generateContent(request).candidates.firstOrNull()?.text
+            val text =
+                model
+                    .generateContent(request)
+                    .candidates
+                    .firstOrNull()
+                    ?.text
             return CleanupAiPrompt.parseSuggestions(text, messages.map { it.id }.toSet())
         }
 

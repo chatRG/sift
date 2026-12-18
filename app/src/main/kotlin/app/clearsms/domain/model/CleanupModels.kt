@@ -111,8 +111,7 @@ object CleanupPolicy {
     fun defaultRetention(group: CleanupGroup): CleanupRetention =
         if (group == CleanupGroup.OTP) CleanupRetention.DAYS_2 else CleanupRetention.KEEP
 
-    fun defaults(): Map<CleanupGroup, CleanupRetention> =
-        CleanupGroup.entries.associateWith(::defaultRetention)
+    fun defaults(): Map<CleanupGroup, CleanupRetention> = CleanupGroup.entries.associateWith(::defaultRetention)
 
     /**
      * Constrains [retention] to what [group] allows: PERSONAL is always KEEP,
@@ -147,7 +146,6 @@ object CleanupPolicy {
         }
         return result
     }
-
 }
 
 /** Maps the OTP preference enum into the cleanup retention vocabulary. */

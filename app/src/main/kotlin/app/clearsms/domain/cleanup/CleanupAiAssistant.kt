@@ -29,11 +29,15 @@ data class CleanupAiSuggestion(
 
 /** Progress of the one-time on-device model download, when AICore offers one. */
 sealed interface CleanupAiDownload {
-    data class Progress(val downloadedBytes: Long) : CleanupAiDownload
+    data class Progress(
+        val downloadedBytes: Long,
+    ) : CleanupAiDownload
 
     data object Complete : CleanupAiDownload
 
-    data class Failed(val reason: String? = null) : CleanupAiDownload
+    data class Failed(
+        val reason: String? = null,
+    ) : CleanupAiDownload
 }
 
 /**
